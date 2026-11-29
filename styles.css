@@ -527,7 +527,9 @@ h3 { font-size: 1.25rem; }
 }
 /* Contents list: the headings already carry their numbers, so the list's own numbering is off
    (it showed "1. 1. Who we are"). Rows are at least 44px tall to tap, text 16px at full contrast. */
-.legal-toc h2 { font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 var(--s-xs); }
+/* .legal-toc-title: the same title as a <p> (consumer-health-data page), so no h2 comes before the h1. */
+.legal-toc h2, .legal-toc .legal-toc-title { font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 var(--s-xs); }
+.legal-toc .legal-toc-title { line-height: 1.25; letter-spacing: -0.01em; }
 .legal-toc ol { margin: 0; padding: 0; list-style: none; }
 .legal-toc li { margin: 0; }
 .legal-toc a { display: flex; align-items: center; min-height: 44px; padding: var(--s-xs) 0; color: var(--text-primary); font-size: 1rem; line-height: 1.35; }
