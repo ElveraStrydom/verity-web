@@ -175,6 +175,9 @@
     });
   }
 
+  // Since launch day (Verity on Google Play) the page has no waitlist forms.
+  // wireForm() returns early when its form is missing, so these calls are
+  // safe no-ops; kept so a form can come back without new code.
   wireForm("waitlistTop", "emailTop", "msgTop");
   wireForm("waitlistBottom", "emailBottom", "msgBottom");
 
@@ -182,7 +185,7 @@
   // --- CTA click tracking (anchors / badges; form submit → generate_lead) --
   document.addEventListener("click", function (e) {
     var el = e.target && e.target.closest
-      ? e.target.closest('a[href*="apps.apple.com"], a[href="#waitlist"], a[href="#waitlistTop"], [data-waitlist], a.btn-primary, a.store-badge, a.store-badge-apple, a[data-social]')
+      ? e.target.closest('a[href*="apps.apple.com"], a[href*="play.google.com"], a[href="#waitlist"], a[href="#waitlistTop"], [data-waitlist], a.btn-primary, a.store-badge, a.store-badge-apple, a[data-social]')
       : null;
     if (!el) return;
     if (el.closest && el.closest("form")) return;
@@ -195,6 +198,10 @@
     if (href.indexOf("apps.apple.com") !== -1 ||
         (el.classList && el.classList.contains("store-badge-apple"))) {
       ctaId = "app_store";
+    } else if (href.indexOf("play.google.com") !== -1 ||
+        (el.classList && el.classList.contains("store-badge-play"))) {
+      // Every Google Play link (hero/band badges, FAQ link) is cta_id "google_play".
+      ctaId = "google_play";
     } else if (el.hasAttribute("data-waitlist") || el.closest("[data-waitlist]")) {
       ctaId = "store_badge";
     } else if (href === "#waitlist") {
