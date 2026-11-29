@@ -489,8 +489,10 @@ h3 { font-size: 1.25rem; }
 /* ---------- Footer ---------- */
 .site-footer { background: var(--surface); border-top: 1px solid var(--separator); padding: var(--s-xl) 0; }
 .footer-grid { display: flex; justify-content: space-between; gap: var(--s-xl); flex-wrap: wrap; }
-.footer-links { display: flex; gap: var(--s-lg); flex-wrap: wrap; }
-.footer-links a { color: var(--text-second); font-size: 0.9rem; }
+/* Footer links: each link is a 44px-tall tap target (was 23px). Row gap 0 so wrapped rows on a
+   phone sit 44px apart, not 44px + 24px; links stay their own height instead of stretching. */
+.footer-links { display: flex; gap: 0 var(--s-lg); flex-wrap: wrap; align-items: flex-start; align-content: flex-start; }
+.footer-links a { color: var(--text-second); font-size: 0.9rem; display: inline-flex; align-items: center; min-height: 44px; }
 .footer-brand { max-width: 320px; }
 .footer-brand p { color: var(--text-second); font-size: 0.9rem; margin: var(--s-sm) 0 0; }
 .footer-social { margin-top: var(--s-md); }
