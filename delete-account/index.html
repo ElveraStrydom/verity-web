@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <!--
   Delete-account page for release 3. Source: Lux, 25 Nov 2026 (delete-account page v3, section 1.5)
-  with Lux's 27 Nov 2026 release 3 edits (no payments, no backups, Anthropic, Apple sign-in).
+  with Lux's 27 Nov 2026 release 3 edits (no payments, Anthropic, Apple sign-in) and Lux's 29 Nov 2026
+  release 3 legal lock (7-day encrypted backups, other-phone sentence, no subscription status).
   Must be live at veritywomen.com/delete-account before the Android (Google Play) submission.
   Screen and button names come from the app: "Me -> Privacy & data" is used instead of Lux's
-  "Settings", because the app's tab is called Me. Lux's sentence about another phone still signed
-  in is left out until Lux gives wording (the app does not delete data on that phone).
+  "Settings", because the app's tab is called Me.
   delete-account.html and delete-account/index.html must stay identical - change both.
 -->
 <html lang="en">
@@ -102,9 +102,10 @@
 <li>your logs, HRT records and notes;</li>
 <li>your Vera conversations, any answers you reported, and, if you used Vera who remembers you, the log summaries kept for it;</li>
 <li>your support-person link, and the notes written about you;</li>
-<li>your subscription status and consent records;</li>
+<li>your consent records;</li>
 <li>the Verity data on the phone you delete from.</li>
 </ul>
+<p>If you're also signed in on another phone, that phone is signed out, but the copy of your record on it stays there until you delete the Verity app from that phone.</p>
 <p>This can't be undone. It's a full delete, not a pause. If you have been someone's <strong>support person</strong>, the notes you wrote about them are removed from their record too.</p>
 <p>If you signed in with Apple, deleting your account also asks Apple to end Verity's access to your Apple sign-in. If Apple's system doesn't answer, we still delete your Verity account.</p>
 <h2 id="what-is-not-deleted-and-for-how-long">What is not deleted, and for how long</h2>
@@ -114,7 +115,7 @@
 <li><strong>Payments:</strong> Verity takes no payments yet.</li>
 <li><strong>Feedback you sent from the app</strong> (<em>Tell us what you think</em>): it isn't linked to your account, but it shows your email address if you typed one. It is deleted from our support mailbox after 12 months.</li>
 <li><strong>Emails you sent us</strong>, including a request to delete, are kept for 12 months so we can show we did what you asked.</li>
-<li><strong>Our database:</strong> we keep no backups at the moment, so nothing lingers there.</li>
+<li><strong>Our database backups:</strong> encrypted, kept in South Africa, and deleted after 7 days, so your data is gone from them within a week.</li>
 <li><strong>Doctor reports and exports you shared</strong> stay wherever you sent or saved them.</li>
 <li><strong>Phone backups</strong> (such as iCloud or Google backup) may keep a copy until that backup is replaced, under that provider's rules.</li>
 </ul>
