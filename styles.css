@@ -90,6 +90,8 @@
     --border: #3D2E50;
     --eyebrow-plum: #C9A6E0;
     --eyebrow-teal: #4DA8B0;
+    --success: #81C784; /* 6.79:1 on --success-bg; was #2E7D32 at 2.66:1 */
+    --error: #FF8A80;   /* 6.63:1 on --error-bg; was #C62828 at 2.69:1 */
     --success-bg: #20321F;
     --error-bg: #3A1E20;
     --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
