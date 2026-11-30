@@ -216,7 +216,13 @@ h3 { font-size: 1.25rem; }
   display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--s-xxl); align-items: center;
 }
 .hero h1 { margin-bottom: var(--s-md); }
-.hero .lede { margin-bottom: var(--s-lg); max-width: 34ch; }
+/* Three short sentences (2026-11-30). On wide screens each sentence gets its own line and
+   the size steps down (52px → 44px max) so the App Store badge stays in the first screen.
+   Phones keep the shared h1 size and let the sentences flow (no forced breaks). */
+@media (min-width: 901px) {
+  .hero h1 { font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; }
+  .hero h1 .h1-line { display: block; text-wrap: balance; }
+}.hero .lede { margin-bottom: var(--s-lg); max-width: 34ch; }
 /* gap 14px = Apple's minimum clear space: a quarter of the 56px badge height */
 .hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: var(--s-lg); }
 
