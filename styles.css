@@ -705,7 +705,7 @@ h3 { font-size: 1.25rem; }
 }
 .band-get .qr-tile { border-color: #E8E0F0; }
 .band-get .qr figcaption { color: #4A4152; text-align: left; } /* dark ink on the white card */
-.cta-band .band-android { margin: var(--s-xl) auto 0; color: #FFFFFF; }
+.cta-band .band-android { margin: var(--s-xl) auto 0; color: #FFFFFF; max-width: 46ch; }
 .cta-band .band-android strong { color: #FFFFFF; }
 .cta-band .waitlist { margin: var(--s-sm) auto 0; }
 .cta-band .waitlist-row { justify-content: center; } /* a wrapped button stays centred */
