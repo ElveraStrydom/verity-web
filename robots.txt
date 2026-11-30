@@ -3,3 +3,5 @@ Disallow: /drvera/
 Disallow: /review/
 Disallow: /appletest/
 Disallow: /AppleTest/
+
+Sitemap: https://veritywomen.com/sitemap.xml
