@@ -11,7 +11,8 @@ Fails (exit 1) if:
   - an internal link (href, or an og:url / other content value) to a page
     is not in the final form;
   - a flat copy (privacy.html etc.) differs from its folder page;
-  - sitemap.xml does not list exactly the canonical URLs, or robots.txt
+  - sitemap.xml does not list exactly the canonical URLs of the repo's pages
+    plus LIVE_ONLY_PATHS (live pages not in this repo), or robots.txt
     does not point at it.
 
 Usage: python3 scripts/check-urls.py [site-root]   (default: repo root)
@@ -24,6 +25,10 @@ import sys
 ORIGIN = "https://veritywomen.com"
 FINAL_PATHS = ["/", "/privacy/", "/terms/", "/help/", "/delete-account/",
                "/consumer-health-data/"]
+
+# Pages that are live on the server but not in this repo; kept in the sitemap
+# so a deploy does not drop them. Add a path here only when the live page exists.
+LIVE_ONLY_PATHS = ["/support/"]
 
 # public file -> its final URL
 PAGES = {
@@ -135,7 +140,7 @@ def main():
         if a is not None and b is not None and a != b:
             errors.append("%s differs from %s (flat copy must be byte-identical)" % (flat, folder))
 
-    canon = sorted(set(PAGES.values()))
+    canon = sorted(set(PAGES.values()) | {ORIGIN + p for p in LIVE_ONLY_PATHS})
     raw = read("sitemap.xml")
     if raw is not None:
         locs = re.findall(r"<loc>\s*(.*?)\s*</loc>", raw.decode("utf-8"))
