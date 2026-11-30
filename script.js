@@ -138,7 +138,7 @@
         .then(function (data) {
           if (data && data.already) {
             say(
-              "You're already on the list. We'll email you when Verity is on Google Play.",
+              "You're already on the list. We'll send you one message the day Verity is live on Google Play.",
               "ok"
             );
             setButton(btn, "Already on the list", false);
