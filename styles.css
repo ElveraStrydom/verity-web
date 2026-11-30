@@ -293,7 +293,7 @@ h3 { font-size: 1.25rem; }
 
 /* Phone mock */
 .hero-art { display: flex; flex-direction: column; align-items: center; }
-/* The phone shows a made-up woman and made-up numbers, so it says so in real text
+/* The phone shows a made-up woman, numbers, Vera note and report card, so it says so in real text
    right above the picture, so she reads it first (2026-11-30, truth fix T1). 16px, text-primary on the page:
    ≥4.5:1 in both modes. The "Sample" pill is white on plum (8.6:1) in both modes. */
 .sample-tag {
