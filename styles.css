@@ -312,14 +312,14 @@ h3 { font-size: 1.25rem; }
 /* A sheet of paper: white in both modes (it is the PDF), edged so it does not melt into the light page. */
 .report-img {
   display: block; width: 100%; height: auto; background: #FFFFFF;
+  color: #212121; /* alt text if the image fails: dark ink on the white sheet in both modes (16.1:1) */
   border: 1px solid var(--border); border-radius: var(--r-sm); box-shadow: var(--shadow-lift);
 }
 @media (prefers-color-scheme: dark) { .report-img { border-color: #000; } }
 .proof {
-  list-style: none; margin: var(--s-md) 0 0; padding: 0; text-align: center;
+  margin: var(--s-md) 0 0; text-align: center;
   font-size: 1rem; line-height: 1.5; font-weight: 500; color: var(--text-primary);
 }
-.proof li + li { margin-top: var(--s-xs); }
 
 /* ---------- Brand mark (header/footer logo) ---------- */
 .brand-mark { display: block; border-radius: 7px; }
