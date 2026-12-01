@@ -446,6 +446,10 @@ h3 { font-size: 1.25rem; }
 .faq details[open] summary::after { content: "\2013"; }
 .faq details > div { padding: 0 var(--s-lg) var(--s-md); color: var(--text-second); }
 .faq details > div a { text-decoration: underline; text-underline-offset: 2px; }
+/* Dark mode: plum links were 1.7:1 on the dark FAQ card; the light lilac is readable. */
+@media (prefers-color-scheme: dark) { .faq details > div a { color: var(--eyebrow-plum); } }
+/* Dark mode: the plum +/– was 1.7:1 on the dark FAQ card; the light lilac clears 3:1. */
+@media (prefers-color-scheme: dark) { .faq summary::after { color: var(--eyebrow-plum); } }
 
 /* ---------- CTA band ---------- */
 .cta-band { background: linear-gradient(135deg, var(--plum), var(--teal)); color: #fff; }
@@ -477,6 +481,19 @@ h3 { font-size: 1.25rem; }
   .store-badge small { color: var(--text-second); }
   .store-badge .soon { background: rgba(201, 166, 224, 0.16); color: var(--eyebrow-plum); }
 }
+/* Google Play link (launch day). Text only: we have no official Google Play badge
+   artwork, so no Google logo is drawn. Built to sit beside Apple's 168x56 badge:
+   same height, same black face and grey edge, so the pair reads as one set in
+   light, dark, the hero and the white band card. White on black = 21:1. */
+.store-badge.store-badge-play {
+  box-sizing: border-box; min-height: 56px; height: auto; min-width: 168px; padding: 6px 20px;
+  justify-content: center; gap: 0;
+  background: #000000; color: #FFFFFF; border: 1px solid #A6A6A6; border-radius: 9px;
+  text-align: left;
+}
+.store-badge.store-badge-play:hover { background: #262626; border-color: #FFFFFF; }
+.store-badge.store-badge-play small { font-size: 0.8125rem; line-height: 1.15; color: #FFFFFF; }
+.store-badge.store-badge-play b { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.15; color: #FFFFFF; }
 
 /* ---------- Disclaimer strip ---------- */
 .disclaimer {
@@ -663,15 +680,6 @@ h3 { font-size: 1.25rem; }
 .qr-tile img { display: block; width: 96px; height: 96px; }
 .qr figcaption { max-width: 9.5em; font-size: 1rem; line-height: 1.4; color: var(--text-second); }
 
-/* Hero: Android block — quieter than the App Store row */
-.android {
-  margin-top: var(--s-xl); padding-top: var(--s-lg);
-  border-top: 1px solid var(--border);
-  max-width: 460px;
-}
-.android-line { margin: 0; font-size: 1rem; color: var(--text-second); }
-.android-line strong { font-weight: 500; color: var(--text-primary); }
-.android .waitlist { margin-top: var(--s-sm); }
 .hero .field { border-color: var(--text-light); } /* field edge ≥3:1 in both modes */
 .form-note { margin: var(--s-sm) 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--text-second); }
 
@@ -687,8 +695,6 @@ h3 { font-size: 1.25rem; }
 }
 .band-get .qr-tile { border-color: #E8E0F0; }
 .band-get .qr figcaption { color: #4A4152; text-align: left; } /* dark ink on the white card */
-.cta-band .band-android { margin: var(--s-xl) auto 0; color: #FFFFFF; }
-.cta-band .band-android strong { color: #FFFFFF; }
 .cta-band .waitlist { margin: var(--s-sm) auto 0; }
 .cta-band .waitlist-row { justify-content: center; } /* a wrapped button stays centred */
 .cta-band .btn-secondary { background: transparent; color: #FFFFFF; border-color: #FFFFFF; }
@@ -706,9 +712,8 @@ h3 { font-size: 1.25rem; }
 }
 @media (max-width: 900px) {
   /* Mobile hero order (hero-copy is display:contents above):
-     eyebrow → H1 → lede → "Free on iPhone" → badge → divider → Android → phone */
+     eyebrow → H1 → lede → "Free on iPhone and Android" → App Store + Google Play → phone */
   .get-app { margin-top: 0; }
-  .android { max-width: none; }
   .nav-links.open a { min-height: 48px; display: inline-flex; align-items: center; }
   .nav-links.open { gap: var(--s-xs); }
 }
