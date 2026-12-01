@@ -448,6 +448,8 @@ h3 { font-size: 1.25rem; }
 .faq details > div a { text-decoration: underline; text-underline-offset: 2px; }
 /* Dark mode: plum links were 1.7:1 on the dark FAQ card; the light lilac is readable. */
 @media (prefers-color-scheme: dark) { .faq details > div a { color: var(--eyebrow-plum); } }
+/* Dark mode: the plum +/– was 1.7:1 on the dark FAQ card; the light lilac clears 3:1. */
+@media (prefers-color-scheme: dark) { .faq summary::after { color: var(--eyebrow-plum); } }
 
 /* ---------- CTA band ---------- */
 .cta-band { background: linear-gradient(135deg, var(--plum), var(--teal)); color: #fff; }

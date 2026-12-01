@@ -193,8 +193,9 @@
 
     var href = el.getAttribute("href") || "";
     var ctaId;
-    // Every App Store link (hero/band badges, nav "Get the app", FAQ link) is
-    // cta_id "app_store"; cta_location tells them apart.
+    // Every App Store link (hero/band badges, FAQ link) is cta_id "app_store";
+    // cta_location tells them apart. The nav "Get the app" link goes to the
+    // Get Verity band (#waitlist), so it is counted as "waitlist_anchor".
     if (href.indexOf("apps.apple.com") !== -1 ||
         (el.classList && el.classList.contains("store-badge-apple"))) {
       ctaId = "app_store";
@@ -221,9 +222,9 @@
 
 
   // --- Any [data-waitlist] link → focus the Android email field ------------
-  // No element on the page carries data-waitlist since the 2026-10-18 layout
-  // (the Google Play badge is gone), so this loop finds nothing and is a no-op.
-  // Kept so a future "On Android?" link can opt in with data-waitlist.
+  // No element on the page carries data-waitlist, and since launch day there
+  // is no email field (emailTop), so this loop finds nothing and is a no-op.
+  // Kept so a future link can opt in with data-waitlist if a form comes back.
   var badges = document.querySelectorAll("[data-waitlist]");
   var emailTop = document.getElementById("emailTop");
   Array.prototype.forEach.call(badges, function (badge) {
