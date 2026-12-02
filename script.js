@@ -138,7 +138,7 @@
         .then(function (data) {
           if (data && data.already) {
             say(
-              "You're already on the list. We'll email you when Verity is on Google Play.",
+              "You're already on the list. We'll send you one message the day Verity is live on Google Play.",
               "ok"
             );
             setButton(btn, "Already on the list", false);
@@ -154,7 +154,7 @@
             trackWaitlist(formId, "saved_no_email");
           } else {
             say(
-              "You're on the list. Check your inbox for a note from hello@veritywomen.com (and spam, just in case).",
+              "You're on the list. We've sent a short note to confirm (check spam, just in case). Then one message the day Verity is live on Google Play.",
               "ok"
             );
             setButton(btn, "You're on the list ✓", false);
