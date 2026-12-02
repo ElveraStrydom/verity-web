@@ -293,89 +293,33 @@ h3 { font-size: 1.25rem; }
   border-color: rgba(255, 255, 255, 0.5);
 }
 
-/* Phone mock */
+/* Hero picture: page 1 of the app's own doctor report, with made-up data (2026-12-01).
+   The picture carries its own "SAMPLE · made-up data" band; the caption says so again in real text,
+   above the picture so she reads it first: 16px, text-primary on the page (light 15.3:1 on #FAF8FC,
+   dark 14.5:1 on #1A1A2E). The "Sample" pill is white on plum, 8.85:1 in both modes. */
 .hero-art { display: flex; flex-direction: column; align-items: center; }
-/* The phone shows a made-up woman, numbers, Vera note and report card, so it says so in real text
-   right above the picture, so she reads it first (2026-11-30, truth fix T1). 16px, text-primary on the page:
-   ≥4.5:1 in both modes. The "Sample" pill is white on plum (8.6:1) in both modes. */
-.sample-tag {
-  margin: 0 0 var(--s-md); max-width: 300px; text-align: center;
+/* Side by side, the report starts level with the headline, so more of it sits in the first screen. */
+@media (min-width: 901px) { .hero-art { align-self: start; padding-top: var(--s-xs); } }
+.report-sample { margin: 0; width: min(420px, 100%); }
+.report-caption {
+  margin: 0 0 var(--s-md); text-align: center; text-wrap: balance; /* no lone "up." on a phone */
   font-size: 1rem; line-height: 1.5; color: var(--text-primary);
 }
 .sample-word {
   display: inline-block; padding: 0 10px; margin-right: 2px; border-radius: var(--r-pill);
   background: var(--plum); color: #FFFFFF; font-weight: 500;
 }
-.phone {
-  width: min(300px, 100%); aspect-ratio: 300 / 610;
-  background: var(--surface-high);
-  border: 10px solid #14101c; border-radius: 44px;
-  box-shadow: var(--shadow-lift); overflow: hidden; position: relative;
+/* A sheet of paper: white in both modes (it is the PDF), edged so it does not melt into the light page. */
+.report-img {
+  display: block; width: 100%; height: auto; background: #FFFFFF;
+  color: #212121; /* alt text if the image fails: dark ink on the white sheet in both modes (16.1:1) */
+  border: 1px solid var(--border); border-radius: var(--r-sm); box-shadow: var(--shadow-lift);
 }
-@media (prefers-color-scheme: dark) { .phone { border-color: #000; } }
-.phone-screen { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 22px 18px; gap: 12px; }
-.phone-greet { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em; }
-.chip {
-  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
-  padding: 6px 12px; border-radius: var(--r-pill); font-size: 0.75rem; font-weight: 500;
-  background: var(--plum); color: #fff;
+@media (prefers-color-scheme: dark) { .report-img { border-color: #000; } }
+.proof {
+  margin: var(--s-md) 0 0; text-align: center;
+  font-size: 1rem; line-height: 1.5; font-weight: 500; color: var(--text-primary);
 }
-.mini-card { border-radius: var(--r-card); padding: 14px; }
-.mini-card h4 { font-size: 0.9rem; margin: 0 0 6px; font-weight: 500; }
-.mini-card p { font-size: 0.78rem; margin: 0; color: var(--ink-on-fill); opacity: 0.85; }
-.mini-lav { background: var(--fill-lavender); }
-.mini-mint { background: var(--fill-mint); }
-.mini-blush { background: var(--fill-blush); }
-.spark { display: flex; align-items: flex-end; gap: 5px; height: 46px; margin-top: 6px; }
-.spark span { flex: 1; background: var(--plum); border-radius: 3px 3px 0 0; opacity: 0.85; }
-
-/* Faithful light-mode app home screen (fixed light palette — stays light in dark mode) */
-.pscreen {
-  position: absolute; inset: 0; background: #FBF9FE;
-  display: flex; flex-direction: column; padding: 16px 13px 0; gap: 10px; overflow: hidden;
-}
-.ps-greetcard { background: #F2E8F7; border-radius: 15px; padding: 13px 14px; }
-.ps-report { background: #E0F5F7; }
-.ps-report-h { display: inline-flex; align-items: center; gap: 5px; font-size: 0.6rem; font-weight: 600; color: #006D77; }
-.ps-report-h svg { width: 12px; height: 12px; }
-.ps-report p { margin: 5px 0 0; font-size: 0.62rem; line-height: 1.35; color: #234A4E; }
-.ps-hi { font-size: 1.16rem; font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; color: #2A2233; }
-.ps-sub { margin: 6px 0 0; font-size: 0.66rem; line-height: 1.35; color: #4A4152; }
-.ps-logrow { display: flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #ECE3F3; border-radius: 11px; padding: 8px 10px; }
-.ps-check { flex: none; width: 16px; height: 16px; border-radius: 50%; background: #E0F5F7; color: #006D77; display: grid; place-items: center; }
-.ps-check svg { width: 10px; height: 10px; }
-.ps-logtext { font-size: 0.6rem; color: #6B6070; }
-.ps-logtext b { color: #3A3244; font-weight: 600; }
-.ps-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.ps-stat { border-radius: 12px; padding: 9px 8px 10px; }
-.ps-stat b { display: block; font-size: 1.15rem; font-weight: 600; line-height: 1; }
-.ps-stat b i { font-size: 0.58rem; font-weight: 500; font-style: normal; opacity: 0.65; }
-.ps-stat span { display: block; margin-top: 4px; font-size: 0.52rem; line-height: 1.15; color: #6B6070; }
-.ps-lav { background: #F2E8F7; } .ps-lav b { color: #6B2D8B; }
-.ps-mint { background: #E0F5F7; } .ps-mint b { color: #006D77; }
-.ps-blush { background: #FCE4EC; } .ps-blush b { color: #C0607A; }
-.ps-card { background: #F6F1FB; border-radius: 14px; padding: 10px 12px; }
-.ps-trend-top { display: flex; justify-content: space-between; align-items: center; }
-.ps-eyebrow { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6070; font-weight: 500; }
-.ps-trend-up { font-size: 0.56rem; font-weight: 500; color: #2E7D32; }
-.ps-spark { display: flex; align-items: flex-end; gap: 3px; height: 36px; margin-top: 8px; }
-.ps-spark span { flex: 1; background: linear-gradient(to top, #9B5DBF, #6B2D8B); border-radius: 2px 2px 0 0; }
-.ps-vera { background: #F2E8F7; }
-.ps-vera-h { display: inline-flex; align-items: center; gap: 5px; font-size: 0.6rem; font-weight: 600; color: #6B2D8B; }
-.ps-vera-h svg { width: 12px; height: 12px; }
-.ps-vera p { margin: 5px 0 0; font-size: 0.63rem; line-height: 1.35; color: #3A3244; }
-.ps-nav {
-  margin-top: auto; display: flex; justify-content: space-between;
-  padding: 8px 8px 10px; border-top: 1px solid #ECE3F3; background: #fff;
-}
-.ps-nav span { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.5rem; color: #9086A0; }
-.ps-nav span.on { color: #6B2D8B; }
-.ps-nav svg { width: 15px; height: 15px; }
-.ps-fab {
-  position: absolute; right: 13px; bottom: 42px; width: 36px; height: 36px; border-radius: 50%;
-  background: #6B2D8B; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(107, 45, 139, 0.4);
-}
-.ps-fab svg { width: 18px; height: 18px; color: #fff; }
 
 /* ---------- Brand mark (header/footer logo) ---------- */
 .brand-mark { display: block; border-radius: 7px; }
@@ -612,10 +556,10 @@ h3 { font-size: 1.25rem; }
 @media (max-width: 900px) {
   :root { --section-gap: 68px; }
   .hero-grid, .split, .meet-grid { grid-template-columns: 1fr; gap: var(--s-xl); }
-  /* Mobile hero: lead with the pitch, not the phone.
+  /* Mobile hero: lead with the pitch, not the picture.
      Flatten the copy column into the flex flow. The iPhone app is live, so
-     the store badges sit above the phone, not a screen further down:
-     headline -> lede -> waitlist -> badges -> phone. */
+     the store badge sits above the sample report, not a screen further down:
+     headline -> lede -> badge -> Android -> report. */
   .hero { padding-top: var(--s-lg); padding-bottom: var(--s-xl); }
   .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .hero-copy { display: contents; }
@@ -726,7 +670,7 @@ h3 { font-size: 1.25rem; }
 }
 @media (max-width: 900px) {
   /* Mobile hero order (hero-copy is display:contents above):
-     eyebrow → H1 → lede → "Free on iPhone" → badge → divider → Android → phone */
+     eyebrow → H1 → lede → "Free on iPhone" → badge → divider → Android → sample report */
   .get-app { margin-top: 0; }
   .android { max-width: none; }
   .nav-links.open a { min-height: 48px; display: inline-flex; align-items: center; }
