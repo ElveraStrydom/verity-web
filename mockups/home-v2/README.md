@@ -15,13 +15,15 @@ Elvera reviews the whole page and checks the navigation herself:
 
 - **Header menu**: How it works, Ask Vera, Doctor report, About us, Questions, and "Get the app"
   (App Store, new tab). On phones the menu opens from the Menu button (aria-expanded; Escape,
-  a choice or a tap outside closes it). The menu items are this mockup's proposal.
+  a choice or a tap outside closes it). The open menu sits above the cookie banner. The menu
+  items are this mockup's proposal.
 - **Own pages** are views inside the same `index.html`, opened by the address: `#about`,
   `#support`, `#clinicians`, `#workplaces`, `#facts`. Each has the real header and footer, a
   heading, placeholder boxes, and "Back to the home page" at the top and bottom (back to the
   section she came from). The logo opens the top of the home page. The browser Back button
   works and returns her to where she was. Any other address shows the home page.
-- **"For the people around you"** cards open `#support`, `#clinicians`, `#workplaces`.
+- **"For the people around you"** cards say "Read more" (screen readers hear "Read more: for
+  clinicians" and so on) and open `#support`, `#clinicians`, `#workplaces`.
   "Where our facts come from" opens `#facts`; "More about us" opens `#about`.
 - **Footer**: the five own pages and Questions; Privacy, Terms, Delete account and Consumer
   health data open the live pages on veritywomen.com in a new tab. The support email is plain
@@ -68,7 +70,8 @@ Elvera reviews the whole page and checks the navigation herself:
 | `#facts` | How we choose sources, and the list of sources behind Vera's answers | Page not written |
 | Bottom | Cookie banner is a mock: both buttons only close it; nothing is stored or loaded | — |
 
-The own pages carry only lines already on the home page (for example "No pharma money. We
+On the page itself placeholders say "the team", never an agent's name; the table above keeps
+the names. The own pages carry only lines already on the home page (for example "No pharma money. We
 don't sell HRT or supplements.") plus their placeholders. Nothing else on them is written yet.
 
 ## Where each picture came from
@@ -127,12 +130,19 @@ navigation bar were cropped out with Python PIL; the Sample band was kept.
 
 ## Known, not fixed in this mockup
 
+- The sample app pictures are the 3 Dec captures. The Home picture shows "Logged 5:40 am" and the
+  Trends picture says "Much the same either way". A MOCKUP NOTE by the hero phone and by "See your
+  pattern." says "these sample pictures are being retaken on 4 Dec." When the retakes land,
+  rewrite the Trends alt text (and the Home alt text) to the new picture's numbers and words;
+  today both alt texts describe the pictures that are shown.
+- "Sound familiar?" lines are short speech bubbles with no names, faces or stars, so they read as
+  common feelings, not reviews from real women. Left as they are.
+
 - The Trends sample says "Much the same either way", so it shows no visible pattern. It needs a
   different sample pair or seed data (app side, for Juno).
 - The Support person picture does not show the "you choose what they see" choices; that screen
   was not captured (app side, for Juno).
-- Home shows "Logged 5:40 am" and says "hot flushes" where other screens say "hot flashes"
-  (app side, for Juno).
+- Home says "hot flushes" where other screens say "hot flashes" (app side, for Juno).
 - The header "Get the app" goes to the App Store only, until Android is live.
 - On a phone, the text inside the report page 1 crop is still small (about 9px), because the
   page is A4-shaped. Tapping any page opens it full size.
