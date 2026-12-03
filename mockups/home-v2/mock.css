@@ -102,7 +102,7 @@ a { color: var(--link); }
 }
 .hero2-art { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--s-md); }
 .hero2-art figcaption { display: flex; flex-direction: column; align-items: center; gap: var(--s-sm); text-align: center; max-width: 300px; }
-.cap { font-size: 1.0625rem; font-weight: 500; color: var(--text-primary); }
+.cap { display: inline-flex; align-items: center; gap: 10px; font-size: 1.0625rem; font-weight: 500; color: var(--text-primary); }
 
 /* Device frame: pictures stay light in both modes; the bezel is neutral */
 .device {
@@ -111,13 +111,12 @@ a { color: var(--link); }
   box-shadow: 0 0 0 1px var(--bezel-ring), 0 10px 24px rgba(40, 20, 60, 0.16), 0 30px 60px rgba(40, 20, 60, 0.18);
 }
 .device img { width: 100%; height: auto; border-radius: 31px; display: block; background: #FAF8FC; }
-.play-note { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .play-btn {
-  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
   background: rgba(58, 18, 80, 0.82); color: #FFFFFF;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); border: 2px dashed #FFCC80;
 }
-.play-btn svg { margin-left: 4px; }
+.play-btn svg { margin-left: 2px; }
 
 /* ---------- Mockup notes and placeholders ---------- */
 .mock-note {
@@ -178,6 +177,11 @@ a { color: var(--link); }
   box-shadow: 0 0 0 1px var(--paper-ring), 0 12px 30px rgba(40, 20, 60, 0.14), 0 30px 70px rgba(40, 20, 60, 0.14);
 }
 .report-main .paper { width: min(560px, 100%); margin: 0 auto; }
+.page-link { display: block; flex: 0 0 auto; border-radius: 10px; }
+.page-link:hover { text-decoration: none; }
+.report-main .page-link { width: min(560px, 100%); margin: 0 auto; }
+.report-main .mock-note-block { margin-top: var(--s-md); }
+.crop-hint { display: none; text-align: center; margin: var(--s-md) 0 0; font-size: 1rem; color: var(--text-second); }
 .swipe-hint { text-align: center; margin: var(--s-xl) 0 var(--s-md); font-size: 1rem; color: var(--text-second); }
 .report-row {
   display: flex; gap: var(--s-lg); overflow-x: auto; overscroll-behavior-x: contain;
@@ -198,15 +202,16 @@ a { color: var(--link); }
 
 /* ---------- 11. Audience cards ---------- */
 .aud-cards { list-style: none; margin: var(--s-xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-lg); }
-.aud-cards a {
+.aud-card {
   display: flex; flex-direction: column; gap: var(--s-xs); min-height: 120px; justify-content: center;
   padding: var(--s-lg); border-radius: var(--r-card); background: var(--surface-high);
   border: 1.5px solid var(--ph-border); box-shadow: var(--shadow-card); color: var(--text-primary); /* edge >= 3:1 in both modes */
 }
-.aud-cards a:hover { text-decoration: none; border-color: var(--link); }
 .aud-cards strong { font-size: 1.1875rem; font-weight: 600; }
-.aud-cards span { font-size: 1rem; color: var(--link); }
-.aud-cards span::after { content: " \2192"; }
+.ph-inline {
+  align-self: flex-start; font-size: 1rem; font-weight: 500; line-height: 1.4; color: var(--ph-ink);
+  border: 2px dashed var(--ph-border); border-radius: var(--r-sm); padding: 4px 10px; margin-top: var(--s-xs);
+}
 
 /* ---------- 12. Get it ---------- */
 .getit { padding: 88px 0; background: linear-gradient(135deg, var(--plum), var(--teal)); }
@@ -222,7 +227,7 @@ a { color: var(--link); }
 .get-card .mock-note { --note-ink: #8A3F00; --note-bg: #FFF3E8; --note-border: #A04A00; margin-top: var(--s-md); }
 .get-qr .qr-tile img { width: 120px; height: 120px; }
 .get-qr figcaption { margin-top: var(--s-md); font-size: 1.0625rem; color: #3A3244; font-weight: 500; }
-.share-btn { color: #6B2D8B !important; border-color: #6B2D8B !important; background: #FFFFFF !important; min-height: 52px; font-size: 1.0625rem; }
+.share-btn { color: #6B2D8B !important; border-color: #6B2D8B !important; background: #FFFFFF !important; min-height: 52px; height: auto; line-height: 1.3; padding: 12px 24px; font-size: 1.0625rem; text-align: center; }
 .share-btn:hover { background: #F2E8F7 !important; }
 
 /* ---------- 13. FAQ ---------- */
@@ -247,6 +252,7 @@ a { color: var(--link); }
 }
 .cookie[hidden] { display: none; }
 .cookie p { margin: 0; font-size: 1rem; flex: 1 1 240px; }
+.cookie p a { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .cookie-btns { display: flex; gap: var(--s-sm); flex: 1 1 220px; }
 /* Two equal buttons: same size, same weight, same colours */
 .cookie-btn { flex: 1 1 0; background: transparent; color: var(--link); border-color: var(--link); }
@@ -271,6 +277,39 @@ a { color: var(--link); }
   .ph-clip { min-height: 88px; }
   .quotes li:nth-child(2) { margin-left: var(--s-md); }
   .get-qr { display: none; } /* on a phone she is already on the device */
+
+  /* First screen on a phone: midlife line, headline, then a real Sample screen (top part),
+     then the App Store badge. The supporting sentence and the slogan move below. */
+  .hero2 { padding: 20px 0 48px; }
+  .hero2-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .hero2-copy, .hero2-art, .hero2-art figcaption { display: contents; }
+  .kicker { order: 1; margin-bottom: var(--s-sm); }
+  .hero2 h1 { order: 2; font-size: 1.95rem; margin-bottom: var(--s-md); }
+  .hero2 .device {
+    order: 3; width: min(200px, 56vw); max-height: 290px; overflow: hidden; margin: 0 auto;
+    border-radius: 32px 32px 0 0; padding-bottom: 0;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
+  }
+  .hero2 .device img { border-radius: 24px 24px 0 0; }
+  .hero2 .cap { order: 4; align-self: center; margin: 0 0 var(--s-md); font-size: 1rem; }
+  .hero-get { order: 5; margin-bottom: var(--s-sm) !important; }
+  .hero-badge { order: 6; align-self: flex-start; }
+  .hero-note { order: 7; margin-top: var(--s-lg); text-align: center; }
+  .lede2 { order: 8; margin: var(--s-lg) 0 0; }
+  .brandline { order: 9; margin-top: var(--s-md); }
+
+  /* Report: page 1 shows its top half at full width; tap opens the whole page */
+  .report-main .paper, .report-main .page-link { width: 100%; }
+  .crop-hint { display: block; }
+
+  /* Founder: photo first */
+  .founder-grid .step-art { order: -1; }
+
+  /* Compact cookie banner */
+  .cookie { left: 8px; right: 8px; bottom: 8px; padding: 12px 14px; gap: 10px; }
+  .cookie p { flex-basis: 100%; line-height: 1.4; }
+  .cookie-btns { flex-basis: 100%; }
+  .cookie-btn { min-height: 48px; padding: 0 12px; }
 }
 @media (max-width: 420px) {
   .wrap { padding: 0 20px; }
