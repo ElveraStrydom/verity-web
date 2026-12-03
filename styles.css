@@ -322,7 +322,7 @@ h3 { font-size: 1.25rem; }
 /* Faithful light-mode app home screen (fixed light palette — stays light in dark mode) */
 .pscreen {
   position: absolute; inset: 0; background: #FBF9FE;
-  display: flex; flex-direction: column; padding: 16px 13px 0; gap: 10px; overflow: hidden;
+  display: flex; flex-direction: column; padding: 16px 13px 0; gap: 18px; overflow: hidden;
 }
 .ps-greetcard { background: #F2E8F7; border-radius: 15px; padding: 13px 14px; }
 .ps-report { background: #E0F5F7; }
@@ -348,8 +348,9 @@ h3 { font-size: 1.25rem; }
 .ps-trend-top { display: flex; justify-content: space-between; align-items: center; }
 .ps-eyebrow { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6070; font-weight: 500; }
 .ps-trend-up { font-size: 0.56rem; font-weight: 500; color: #2E7D32; }
-.ps-spark { display: flex; align-items: flex-end; gap: 3px; height: 36px; margin-top: 8px; }
+.ps-spark { display: flex; align-items: flex-end; gap: 3px; height: 72px; margin-top: 8px; }
 .ps-spark span { flex: 1; background: linear-gradient(to top, #9B5DBF, #6B2D8B); border-radius: 2px 2px 0 0; }
+/* The removed Vera card left an empty band above the nav; a taller chart and a little more air take its place. */
 .ps-nav {
   margin-top: auto; display: flex; justify-content: space-between;
   padding: 8px 8px 10px; border-top: 1px solid #ECE3F3; background: #fff;
