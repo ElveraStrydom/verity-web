@@ -353,6 +353,9 @@ a.aud-card:hover { border-color: var(--link); box-shadow: var(--shadow-lift); te
 .get-qr .qr-tile img { width: 120px; height: 120px; }
 .get-qr figcaption { margin-top: var(--s-md); font-size: 1.0625rem; color: #3A3244; font-weight: 500; }
 .share-note { margin-top: var(--s-md); }
+.hero-retake { text-align: center; }
+/* an open phone menu sits above the cookie banner (250); the strip (300) stays on top */
+.menu-open .mock-header { z-index: 260; }
 .share-btn { color: #6B2D8B !important; border-color: #6B2D8B !important; background: #FFFFFF !important; min-height: 52px; height: auto; line-height: 1.3; padding: 12px 24px; font-size: 1.0625rem; text-align: center; }
 .share-btn:hover { background: #F2E8F7 !important; }
 
@@ -422,6 +425,7 @@ a.aud-card:hover { border-color: var(--link); box-shadow: var(--shadow-lift); te
   .hero2 .cap { order: 4; align-self: center; margin: 0 0 var(--s-md); font-size: 1rem; }
   .hero-get { order: 5; margin-bottom: var(--s-sm) !important; }
   .hero-badge { order: 6; align-self: flex-start; }
+  .hero-retake { order: 4; align-self: center; margin: 0 0 var(--s-md); }
   .hero-note { order: 7; margin-top: var(--s-lg); text-align: center; }
   .lede2 { order: 8; margin: var(--s-lg) 0 0; }
   .brandline { order: 9; margin-top: var(--s-md); }
@@ -466,3 +470,6 @@ a.aud-card:hover { border-color: var(--link); box-shadow: var(--shadow-lift); te
   .mock-header .wordmark { letter-spacing: 0.05em; }
   .mock-header .brand { gap: 8px; }
 }
+
+/* MOCKUP NOTE inside a story step keeps the note colours and size */
+.step-copy p.mock-note { color: var(--note-ink); font-size: 1rem; }

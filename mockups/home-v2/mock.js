@@ -29,6 +29,7 @@
   function setMenu(open, returnFocus) {
     if (!toggle || !links) return;
     links.classList.toggle('open', open);
+    root.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     if (!open && returnFocus) toggle.focus();
