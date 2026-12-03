@@ -4,6 +4,14 @@
    Font sizes are in rem so a larger browser text size scales the whole page.
    ========================================================================= */
 
+/* ---------- Colour tokens and the Light/Dark override ----------
+   Three states, as the host page and the in-page switch need:
+   - no data-theme on <html>: follow the system (prefers-color-scheme), same as the live site;
+   - :root[data-theme="dark"]: dark, whatever the system says;
+   - :root[data-theme="light"]: light, whatever the system says.
+   ../../styles.css is live and is not edited, so its dark-mode token values are re-declared
+   here for the forced states. build-preview.mjs checks that every value below still matches
+   styles.css and fails if they drift. */
 :root {
   /* Painted section washes (soft, low-alpha so text contrast stays on the base bg) */
   --wash-plum: rgba(155, 93, 191, 0.16);
@@ -25,7 +33,7 @@
   --btn-hover: #5A2476;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --wash-plum: rgba(155, 93, 191, 0.18);
     --wash-teal: rgba(77, 168, 176, 0.14);
     --wash-rose: rgba(192, 96, 122, 0.16);
@@ -46,25 +54,127 @@
     --btn-hover: #D9BFEA;
   }
 }
+/* Forced dark: the mockup's own dark tokens (same as above) plus styles.css's dark tokens */
+:root[data-theme="dark"] {
+  --wash-plum: rgba(155, 93, 191, 0.18);
+  --wash-teal: rgba(77, 168, 176, 0.14);
+  --wash-rose: rgba(192, 96, 122, 0.16);
+  --wash-cream: rgba(255, 220, 160, 0.07);
+  --link: #C9A6E0;
+  --ph-border: #A090B0;
+  --ph-bg: rgba(44, 32, 64, 0.7);
+  --ph-ink: #E6DDEF;
+  --note-border: #FFB870;
+  --note-ink: #FFCC99;
+  --note-bg: #2E241A;
+  --bezel: #3A3246;
+  --bezel-ring: rgba(255, 255, 255, 0.22);
+  --paper-ring: rgba(255, 255, 255, 0.28);
+  --btn-bg: #C9A6E0;
+  --btn-ink: #1A1224;
+  --btn-hover: #D9BFEA;
+  /* styles.css dark */
+  --bg: #1A1A2E;
+  --surface: #231A30;
+  --surface-high: #2C2040;
+  --text-primary: #F0EAF6;
+  --text-second: #A090B0;
+  --text-light: #9C8CAC;
+  --separator: #2A1E38;
+  --border: #3D2E50;
+  --eyebrow-plum: #C9A6E0;
+  --eyebrow-teal: #4DA8B0;
+  --success-bg: #20321F;
+  --error-bg: #3A1E20;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 4px 12px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.4);
+  --fill-lavender: #2A2036;
+  --fill-mint: #16292E;
+  --fill-blush: #2E1D26;
+  --fill-cream: #2E2A1B;
+  --fill-sage: #1E2A1D;
+  --fill-morning: #2E241A;
+  --ink-on-fill: #F0EAF6;
+}
+/* Forced light: put back styles.css's light values for every token its dark block changes */
+:root[data-theme="light"] {
+  --bg: #FAF8FC;
+  --surface: #F2EDF7;
+  --surface-high: #FFFFFF;
+  --text-primary: #212121;
+  --text-second: #6B6070;
+  --text-light: #6E6377;
+  --separator: #E8E0F0;
+  --border: #D8CCE8;
+  --eyebrow-plum: #6B2D8B;
+  --eyebrow-teal: #006D77;
+  --success-bg: #E8F5E9;
+  --error-bg: #FFEBEE;
+  --shadow-card: 0 2px 8px rgba(107, 45, 139, 0.06),
+    0 8px 24px rgba(107, 45, 139, 0.06);
+  --shadow-lift: 0 4px 12px rgba(107, 45, 139, 0.10),
+    0 16px 40px rgba(107, 45, 139, 0.10);
+  --fill-lavender: #F2E8F7;
+  --fill-mint: #E0F5F7;
+  --fill-blush: #FCE4EC;
+  --fill-cream: #FFF8E7;
+  --fill-sage: #EDF7EC;
+  --fill-morning: #FFF3E8;
+  --ink-on-fill: #212121;
+}
+/* The one non-token dark rule in styles.css that the mockup uses (.btn-secondary).
+   The share button overrides its colours with !important, so this is belt and braces. */
+:root[data-theme="dark"] .btn-secondary { color: var(--eyebrow-plum); border-color: var(--eyebrow-plum); }
+:root[data-theme="dark"] .btn-secondary:hover { background: var(--surface-high); }
+:root[data-theme="light"] .btn-secondary { color: var(--plum); border-color: var(--plum); }
+:root[data-theme="light"] .btn-secondary:hover { background: var(--plum-light); }
+
+.skip-link { z-index: 400; }
+/* hidden always wins over a class that sets display (menu button, views, notes, banner) */
+[hidden] { display: none !important; }
 
 body { font-size: 1rem; line-height: 1.6; }
 a { color: var(--link); }
 
-/* ---------- 0. Mockup strip ---------- */
+/* ---------- 0. Mockup strip (with the mockup-only Light/Dark switch) ---------- */
 .mock-strip {
-  position: sticky; top: 0; z-index: 300;
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 300;
   background: #3A1250; color: #FFFFFF;
-  font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.02em;
-  text-align: center; padding: 6px 12px; line-height: 1.4;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px;
+  padding: 4px 16px; line-height: 1.4;
   border-bottom: 2px dashed #FFCC80;
 }
+.mock-strip-text { margin: 0; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.02em; text-align: center; }
+.theme-switch { display: inline-flex; gap: 6px; }
+.theme-switch button {
+  min-width: 64px; min-height: 48px; padding: 0 14px;
+  font: inherit; font-size: 1rem; font-weight: 600; line-height: 1;
+  color: #FFFFFF; background: transparent;
+  border: 2px solid #FFFFFF; border-radius: var(--r-pill); cursor: pointer;
+}
+.theme-switch button[aria-pressed="true"] { background: #FFFFFF; color: #3A1250; }
+.theme-switch button[aria-pressed="true"]::before { content: "\2713\00a0"; }
+.theme-switch button:hover { background: rgba(255, 255, 255, 0.16); }
+.theme-switch button[aria-pressed="true"]:hover { background: #FFFFFF; }
+.theme-switch button:focus-visible { outline: 3px solid #FFCC80; outline-offset: 2px; }
 
-/* ---------- Header (static, simplified) ---------- */
-.mock-header { position: static; }
+/* ---------- Header ---------- */
+.mock-header { position: relative; }
+.mock-header .nav { gap: var(--s-md); flex-wrap: wrap; height: auto; min-height: 68px; padding-top: 8px; padding-bottom: 8px; }
+.mock-header .nav-toggle { border-color: var(--ph-border); } /* edge >= 3:1 in both modes (styles.css --border is ~1.4:1) */
+.mock-header .nav-links { margin-left: auto; gap: var(--s-md); }
+.mock-header .nav-links a {
+  font-size: 1rem; color: var(--text-primary); min-height: 48px;
+  display: inline-flex; align-items: center; padding: 0 4px;
+}
 .mock-nav-cta { min-height: 48px; padding: 0 18px; white-space: nowrap; }
-.mock-header .nav { gap: var(--s-sm); }
+.mock-header .brand { min-height: 48px; }
 .btn-primary { background: var(--btn-bg); color: var(--btn-ink); }
 .btn-primary:hover { background: var(--btn-hover); color: var(--btn-ink); }
+/* sections land below the sticky mockup strip */
+#main [id] { scroll-margin-top: 72px; }
+#main:focus { outline: none; }
+.view h1:focus, #main h2[tabindex="-1"]:focus { outline: none; }
 
 /* ---------- Painted backgrounds ---------- */
 .paint { position: relative; overflow: clip; isolation: isolate; }
@@ -198,7 +308,7 @@ a { color: var(--link); }
   width: min(380px, 100%); height: auto; margin: 0 auto; border-radius: 28px;
   box-shadow: var(--shadow-lift); display: block;
 }
-.textlink { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 48px; }
+.textlink { color: var(--link); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 48px; }
 
 /* ---------- 11. Audience cards ---------- */
 .aud-cards { list-style: none; margin: var(--s-xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-lg); }
@@ -208,10 +318,25 @@ a { color: var(--link); }
   border: 1.5px solid var(--ph-border); box-shadow: var(--shadow-card); color: var(--text-primary); /* edge >= 3:1 in both modes */
 }
 .aud-cards strong { font-size: 1.1875rem; font-weight: 600; }
-.ph-inline {
-  align-self: flex-start; font-size: 1rem; font-weight: 500; line-height: 1.4; color: var(--ph-ink);
-  border: 2px dashed var(--ph-border); border-radius: var(--r-sm); padding: 4px 10px; margin-top: var(--s-xs);
+a.aud-card { height: 100%; text-decoration: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+a.aud-card:hover { border-color: var(--link); box-shadow: var(--shadow-lift); text-decoration: none; }
+.aud-go { font-size: 1rem; font-weight: 500; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Own pages (hash views) ---------- */
+.view { padding: var(--s-xl) 0 var(--s-xxl); min-height: 60vh; }
+.view-wrap { max-width: 760px; }
+.view h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.15; margin: var(--s-lg) 0 var(--s-lg); }
+.view p { font-size: 1.0625rem; color: var(--text-primary); margin: 0 0 var(--s-md); }
+.view .view-lede { font-size: clamp(1.125rem, 1.8vw, 1.3rem); }
+.view .view-brandline { margin: 0 0 var(--s-lg); }
+.ph-view { margin: var(--s-lg) 0; min-height: 140px; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 4px;
+  font-size: 1.0625rem; font-weight: 500; color: var(--link);
+  text-decoration: underline; text-underline-offset: 3px;
 }
+.back-link-end { margin-top: var(--s-lg); }
+.link-list { display: flex; flex-wrap: wrap; gap: 0 var(--s-lg); }
 
 /* ---------- 12. Get it ---------- */
 .getit { padding: 88px 0; background: linear-gradient(135deg, var(--plum), var(--teal)); }
@@ -227,6 +352,7 @@ a { color: var(--link); }
 .get-card .mock-note { --note-ink: #8A3F00; --note-bg: #FFF3E8; --note-border: #A04A00; margin-top: var(--s-md); }
 .get-qr .qr-tile img { width: 120px; height: 120px; }
 .get-qr figcaption { margin-top: var(--s-md); font-size: 1.0625rem; color: #3A3244; font-weight: 500; }
+.share-note { margin-top: var(--s-md); }
 .share-btn { color: #6B2D8B !important; border-color: #6B2D8B !important; background: #FFFFFF !important; min-height: 52px; height: auto; line-height: 1.3; padding: 12px 24px; font-size: 1.0625rem; text-align: center; }
 .share-btn:hover { background: #F2E8F7 !important; }
 
@@ -237,13 +363,15 @@ a { color: var(--link); }
 
 /* ---------- 14. Footer ---------- */
 .mock-footer .footer-brand p { font-size: 1rem; color: var(--text-primary); }
-.mock-footer .footer-links a { font-size: 1rem; color: var(--text-primary); min-height: 48px; text-decoration: underline; text-underline-offset: 3px; }
+.mock-footer .footer-links a { font-size: 1rem; color: var(--text-primary); min-height: 48px; min-width: 48px; text-decoration: underline; text-underline-offset: 3px; }
 .mock-footer .footer-bottom { color: var(--text-primary); font-size: 1rem; }
-.mock-footer .footer-brand a[href^="mailto"] { display: inline-flex; min-height: 48px; align-items: center; text-decoration: underline; }
+.mock-footer .footer-brand .brand { min-height: 48px; }
+.email-text { font-weight: 500; -webkit-user-select: all; user-select: all; overflow-wrap: anywhere; }
+.mock-footer .footer-links { max-width: 640px; }
 
 /* ---------- 15. Cookie banner (mock) ---------- */
 .cookie {
-  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 250;
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 250;
   max-width: 720px; margin: 0 auto;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-md);
   background: var(--surface-high); color: var(--text-primary);
@@ -305,16 +433,36 @@ a { color: var(--link); }
   /* Founder: photo first */
   .founder-grid .step-art { order: -1; }
 
+  /* Phone menu: brand, Get the app, Menu. The menu opens as a list under the header. */
+  .mock-header .nav-links { margin-left: 0; }
+  .mock-header .nav-links.open { top: 100%; gap: 0; padding: var(--s-sm) var(--s-lg) var(--s-md); z-index: 120; box-shadow: var(--shadow-lift); }
+  .mock-header .nav-links.open a { width: 100%; font-size: 1.0625rem; }
+  .mock-nav-cta { margin-left: auto; }
+  .mock-header .nav-toggle { width: 48px; height: 48px; flex: none; }
+
   /* Compact cookie banner */
-  .cookie { left: 8px; right: 8px; bottom: 8px; padding: 12px 14px; gap: 10px; }
+  .cookie { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); padding: 12px 14px; gap: 10px; }
   .cookie p { flex-basis: 100%; line-height: 1.4; }
   .cookie-btns { flex-basis: 100%; }
   .cookie-btn { min-height: 48px; padding: 0 12px; }
+}
+/* Phones: the strip stays one row (48px buttons), so it takes as little of the screen as it can */
+@media (max-width: 560px) {
+  .mock-strip { justify-content: space-between; padding: 4px 12px; gap: 4px 8px; }
+  .mock-strip-text { text-align: left; }
+  .mock-for, .mock-date { display: none; }
+  .theme-switch button { min-width: 56px; padding: 0 12px; }
 }
 @media (max-width: 420px) {
   .wrap { padding: 0 20px; }
   .device { width: min(260px, 76vw); }
   .report-row .paper { width: 230px; }
-  .nav { height: 64px; }
+  .nav { height: auto; min-height: 64px; }
   .mock-header .wordmark { letter-spacing: 0.1em; }
+  .mock-header .nav { gap: var(--s-sm); }
+  .mock-nav-cta { padding: 0 14px; }
+}
+@media (max-width: 380px) {
+  .mock-header .wordmark { letter-spacing: 0.05em; }
+  .mock-header .brand { gap: 8px; }
 }
