@@ -6,7 +6,7 @@
   var root = document.documentElement;
   root.classList.add('js');
 
-  var BASE_TITLE = 'Verity Home Mockup';
+  var BASE_TITLE = 'Verity: free perimenopause and menopause app';
 
   /* ---------- Scroll-in fade ---------- */
   var items = document.querySelectorAll('.reveal');

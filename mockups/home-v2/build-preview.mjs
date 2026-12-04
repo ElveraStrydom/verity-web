@@ -114,7 +114,9 @@ body = body.replace(/\s*<script\b[^>]*\bsrc=[^>]*><\/script>/g, '');
 body = body.replace(/\b(src|href|srcset)="([^"]+)"/g, (all, attr, val) => `${attr}="${place(val)}"`);
 
 const page = [
-  '<title>Verity Home Mockup</title>',
+  // title and description come from index.html, so the two can never disagree
+  html.match(/<title>[^<]*<\/title>/)[0],
+  html.match(/<meta name="description"[^>]*>/)[0],
   '<meta name="robots" content="noindex,nofollow">',
   `<style>\n${css}\n</style>`,
   '<div class="mock-root" lang="en">',

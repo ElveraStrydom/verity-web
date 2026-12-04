@@ -1,5 +1,5 @@
 /* =========================================================================
-   Verity home v2 — MOCKUP ONLY (3 Dec 2026). Not live. Never copy to the server.
+   Verity home v2 — MOCKUP ONLY (4 Dec 2026). Not live. Never copy to the server.
    Builds on ../../styles.css (same tokens, header, footer, FAQ, buttons).
    Font sizes are in rem so a larger browser text size scales the whole page.
    ========================================================================= */
@@ -199,17 +199,31 @@ a { color: var(--link); }
 /* ---------- 1. First screen ---------- */
 .hero2 { padding: 32px 0 64px; }
 .hero2 .device { width: min(250px, 78vw); }
-.hero2-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s-xxl); align-items: center; }
+.hero2-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--s-xxl); align-items: center; }
 .kicker {
-  margin: 0 0 var(--s-md); font-size: 1rem; font-weight: 600; letter-spacing: 0.04em;
-  color: var(--eyebrow-teal);
+  display: block; margin: 0 0 var(--s-md); font-size: 1rem; font-weight: 600; line-height: 1.4;
+  letter-spacing: 0.04em; color: var(--eyebrow-teal);
 }
 .hero2 h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.12; margin-bottom: var(--s-lg); }
-.lede2 { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); color: var(--text-primary); max-width: 34ch; margin: 0 0 var(--s-lg); }
+.lede2 { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); color: var(--text-primary); max-width: 40ch; margin: 0 0 var(--s-lg); }
 .hero2 .get-label, .getit .get-label { font-size: 1.0625rem; font-weight: 500; margin: 0 0 var(--s-md); color: var(--text-primary); }
 .brandline {
   margin: var(--s-xl) 0 0; font-size: 1.125rem; font-style: italic; color: var(--eyebrow-plum);
 }
+/* Five jump links: each a 48px-tall pill */
+.jump-links ul { list-style: none; margin: 0 0 var(--s-lg); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-sm); }
+.jump-links a {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px;
+  font-size: 1rem; font-weight: 500; color: var(--link); text-decoration: none;
+  background: var(--surface-high); border: 1.5px solid var(--ph-border); border-radius: var(--r-pill); /* edge >= 3:1 in both modes */
+}
+.jump-links a:hover { border-color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+/* One quiet line for everyone else */
+.others { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: var(--s-lg) 0 0; font-size: 1rem; color: var(--text-primary); }
+.others-q { margin-right: 4px; }
+.others a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 2px; color: var(--link); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.others .dot { color: var(--text-second); }
+.mock-footer .footer-brandline { font-style: italic; }
 .hero2-art { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--s-md); }
 .hero2-art figcaption { display: flex; flex-direction: column; align-items: center; gap: var(--s-sm); text-align: center; max-width: 300px; }
 .cap { display: inline-flex; align-items: center; gap: 10px; font-size: 1.0625rem; font-weight: 500; color: var(--text-primary); }
@@ -276,6 +290,14 @@ a { color: var(--link); }
 }
 
 .clip-tiles { list-style: none; margin: var(--s-lg) 0 var(--s-md); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-sm); }
+
+/* A small second picture beside a step's phone (it drops below when there is no room) */
+.art-pair { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: var(--s-lg); }
+.art-pair .device { margin: 0; }
+.inset {
+  display: block; width: min(220px, 100%); height: auto; border-radius: 16px; background: #FAF8FC;
+  box-shadow: 0 0 0 1px var(--paper-ring), 0 8px 20px rgba(40, 20, 60, 0.16);
+}
 
 /* ---------- 8. The report ---------- */
 .report { padding: 96px 0; }
@@ -353,7 +375,6 @@ a.aud-card:hover { border-color: var(--link); box-shadow: var(--shadow-lift); te
 .get-qr .qr-tile img { width: 120px; height: 120px; }
 .get-qr figcaption { margin-top: var(--s-md); font-size: 1.0625rem; color: #3A3244; font-weight: 500; }
 .share-note { margin-top: var(--s-md); }
-.hero-retake { text-align: center; }
 /* an open phone menu sits above the cookie banner (250); the strip (300) stays on top */
 .menu-open .mock-header { z-index: 260; }
 .share-btn { color: #6B2D8B !important; border-color: #6B2D8B !important; background: #FFFFFF !important; min-height: 52px; height: auto; line-height: 1.3; padding: 12px 24px; font-size: 1.0625rem; text-align: center; }
@@ -409,26 +430,17 @@ a.aud-card:hover { border-color: var(--link); box-shadow: var(--shadow-lift); te
   .quotes li:nth-child(2) { margin-left: var(--s-md); }
   .get-qr { display: none; } /* on a phone she is already on the device */
 
-  /* First screen on a phone: midlife line, headline, then a real Sample screen (top part),
-     then the App Store badge. The supporting sentence and the slogan move below. */
+  /* First screen on a phone: same order as on a laptop (label and headline, sentence, jump
+     links, button, the line for everyone else), then the Sample picture. */
   .hero2 { padding: 20px 0 48px; }
-  .hero2-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .hero2-copy, .hero2-art, .hero2-art figcaption { display: contents; }
-  .kicker { order: 1; margin-bottom: var(--s-sm); }
-  .hero2 h1 { order: 2; font-size: 1.95rem; margin-bottom: var(--s-md); }
-  .hero2 .device {
-    order: 3; width: min(200px, 56vw); max-height: 290px; overflow: hidden; margin: 0 auto;
-    border-radius: 32px 32px 0 0; padding-bottom: 0;
-    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
-  }
-  .hero2 .device img { border-radius: 24px 24px 0 0; }
-  .hero2 .cap { order: 4; align-self: center; margin: 0 0 var(--s-md); font-size: 1rem; }
-  .hero-get { order: 5; margin-bottom: var(--s-sm) !important; }
-  .hero-badge { order: 6; align-self: flex-start; }
-  .hero-retake { order: 4; align-self: center; margin: 0 0 var(--s-md); }
-  .hero-note { order: 7; margin-top: var(--s-lg); text-align: center; }
-  .lede2 { order: 8; margin: var(--s-lg) 0 0; }
-  .brandline { order: 9; margin-top: var(--s-md); }
+  .hero2-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-xl); }
+  .hero2 h1 { font-size: 1.95rem; margin-bottom: var(--s-md); }
+  /* very large text on a narrow phone: a long word breaks instead of running off the screen */
+  .hero2-copy, .hero2-copy * { overflow-wrap: break-word; min-width: 0; }
+  .jump-links a { max-width: 100%; }
+  .lede2 { margin-bottom: var(--s-md); }
+  .hero2 .device { width: min(260px, 76vw); }
+  .hero-get { margin-bottom: var(--s-sm) !important; }
 
   /* Report: page 1 shows its top half at full width; tap opens the whole page */
   .report-main .paper, .report-main .page-link { width: 100%; }
@@ -456,6 +468,11 @@ a.aud-card:hover { border-color: var(--link); box-shadow: var(--shadow-lift); te
   .mock-strip-text { text-align: left; }
   .mock-for, .mock-date { display: none; }
   .theme-switch button { min-width: 56px; padding: 0 12px; }
+  /* the line for everyone else: question on its own line, links without the dots, so no dot
+     is left hanging at the end of a line */
+  .others { gap: 0 12px; }
+  .others-q { flex-basis: 100%; margin: 0; }
+  .others .dot { display: none; }
 }
 @media (max-width: 420px) {
   .wrap { padding: 0 20px; }
