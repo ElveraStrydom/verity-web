@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Verity: free perimenopause and menopause app</title>
+  <meta name="description" content="Verity is a free app for women in perimenopause and menopause: log how you feel in your own words, see your patterns, and take a clear report to your doctor." />
+  <meta name="theme-color" content="#6B2D8B" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+  <!-- Site tokens, header, footer, FAQ and button styles come from the live stylesheet.
+       mock.css adds the new sections, the own-page views and the Light/Dark override.
+       Nothing here is live. -->
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="mock.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- 0. Mockup strip: visible in every picture. The Light/Dark switch is for the mockup only. -->
+  <div class="mock-strip">
+    <p class="mock-strip-text">MOCKUP<span class="mock-for"> for Elvera</span> · not live<span class="mock-date"> · 4 Dec 2026</span></p>
+    <div class="theme-switch" role="group" aria-label="Page colours" hidden>
+      <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <header class="site-header mock-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Verity home page">
+        <img class="brand-mark" src="../../favicon-96.png" width="30" height="30" alt="" />
+        <span class="wordmark">Verity</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main menu">
+        <a href="#log">How it works</a>
+        <a href="#vera">Ask Vera</a>
+        <a href="#report">Doctor report</a>
+        <a href="#about">About us</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <a class="btn btn-primary mock-nav-cta" href="https://apps.apple.com/app/id6809762705" target="_blank" rel="noopener">Get the app</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+   <div class="view-home" id="home">
+    <!-- 1. First screen -->
+    <section class="hero2 paint paint-hero" aria-labelledby="h-hero">
+      <div class="wrap hero2-grid">
+        <div class="hero2-copy">
+          <h1 id="h-hero"><span class="kicker">For perimenopause and menopause</span> Something's changed. Now you can see what.</h1>
+          <p class="lede2">Verity is a free app for women in perimenopause and menopause: log how you feel in your own words, see your patterns, and take a clear report to your doctor.</p>
+          <nav class="jump-links" aria-label="On this page">
+            <ul>
+              <li><a href="#log">Log</a></li>
+              <li><a href="#pattern">Your patterns</a></li>
+              <li><a href="#vera">Ask Vera</a></li>
+              <li><a href="#bring">Bring someone along</a></li>
+              <li><a href="#report">Doctor report</a></li>
+            </ul>
+          </nav>
+          <p class="get-label hero-get">Free on iPhone</p>
+          <a class="store-badge-apple hero-badge" href="https://apps.apple.com/app/id6809762705" target="_blank" rel="noopener">
+            <img src="../../assets/app-store-badge.svg" width="168" height="56" alt="Download on the App Store" />
+          </a>
+          <p class="others"><span class="others-q">Here for someone else?</span> <a href="#support">For partners</a><span class="dot" aria-hidden="true"> · </span><a href="#clinicians">For clinicians</a><span class="dot" aria-hidden="true"> · </span><a href="#workplaces">For workplaces</a></p>
+        </div>
+        <figure class="hero2-art">
+          <div class="device">
+            <img src="img/screen-home.webp" width="540" height="636" fetchpriority="high"
+                 alt="Sample screen with made-up data, part of the Verity Home screen for a made-up woman, Sarah: a bar chart of her energy each day she logged over the last 2 weeks, from Drained to Energised, and a card that says Report for my doctor, built from 90 logged days." />
+          </div>
+          <figcaption>
+            <span class="cap"><span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>A month in 20 seconds</span>
+            <span class="mock-note hero-note">MOCKUP NOTE: short silent loop goes here; a still picture shows first. The play mark is part of the note.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Sound familiar? -->
+    <section class="step paint paint-a" id="familiar" aria-labelledby="h-changed">
+      <div class="wrap step-grid">
+        <div class="step-copy reveal">
+          <h2 id="h-changed">Sound familiar?</h2>
+          <ul class="quotes">
+            <li>“I'm not sleeping.”</li>
+            <li>“My periods are all over the place.”</li>
+            <li>“I don't feel like me.”</li>
+          </ul>
+        </div>
+        <div class="step-art reveal">
+          <div class="ph ph-tall"><span>PLACEHOLDER: Painted character (from our videos) goes here</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Log -->
+    <section class="step paint paint-b" id="log" aria-labelledby="h-log">
+      <div class="wrap step-grid flip">
+        <div class="step-copy reveal">
+          <h2 id="h-log">Log in seconds.</h2>
+          <p>Tap how you feel. Over 60 symptoms, or name your own.</p>
+        </div>
+        <div class="step-art reveal">
+          <div class="device">
+            <img src="img/screen-log.webp" width="540" height="1146" loading="lazy"
+                 alt="Sample screen with made-up data: the Log screen. Hot flash is ticked and rated Moderate, it got in the way. Sleep problems such as insomnia and woke early are below, with a Save my log button." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Trends -->
+    <section class="step paint paint-c" id="pattern" aria-labelledby="h-trends">
+      <div class="wrap step-grid">
+        <div class="step-copy reveal">
+          <h2 id="h-trends">See your pattern.</h2>
+          <p>See two things together, like hot flashes and sleep. A pattern, not a cause.</p>
+        </div>
+        <div class="step-art reveal">
+          <div class="art-pair">
+            <div class="device">
+              <img src="img/screen-trends.webp" width="540" height="1150" loading="lazy"
+                   alt="Sample screen with made-up data: See two things together, Hot flash and how long I slept, with The night after chosen. Over the last 90 days, nights after hot flash were about 5 hours 20 minutes and other nights about 6 hours 30 minutes. A pattern, not a cause. Below, a day-by-day bar chart of her sleep for the last 30 days, 5 Nov to 4 Dec, with hot flash nights and an HRT change marked." />
+            </div>
+            <img class="inset" src="img/inset-trends.webp" width="540" height="288" loading="lazy"
+                 alt="Sample screen with made-up data, part of the Trends screen: under See two things together, a card called Hot flash and how long I slept. It says: See how long you slept after the days you noted hot flash, next to the other nights." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Ask Vera -->
+    <section class="step paint paint-a" id="vera" aria-labelledby="h-vera">
+      <div class="wrap step-grid flip">
+        <div class="step-copy reveal">
+          <img class="vera-portrait" src="../../assets/vera-avatar.webp" width="360" height="360" loading="lazy"
+               alt="Vera, Verity's guide: a painted portrait of a smiling woman in her fifties with silver-streaked hair." />
+          <h2 id="h-vera">Ask Vera.</h2>
+          <p>250 ready answers, and each one shows its sources. Vera is your guide inside Verity. She is not a real person and not a doctor.</p>
+        </div>
+        <div class="step-art reveal">
+          <div class="device">
+            <img src="img/screen-ask-vera.webp" width="540" height="1160" loading="lazy"
+                 alt="Sample screen with made-up data: an Ask Vera answer to Why am I getting hot flashes and night sweats, marked moderate evidence, with its source listed underneath and a note that these answers are general information, not medical advice." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Watch -->
+    <section class="step paint paint-b" id="watch" aria-labelledby="h-watch">
+      <div class="wrap step-grid">
+        <div class="step-copy reveal">
+          <h2 id="h-watch">Watch.</h2>
+          <ul class="clip-tiles">
+            <li class="ph ph-clip"><span>PLACEHOLDER: Short silent clip 1 (the team chooses) · tap opens the full video on YouTube</span></li>
+            <li class="ph ph-clip"><span>PLACEHOLDER: Short silent clip 2 (the team chooses) · tap opens the full video on YouTube</span></li>
+            <li class="ph ph-clip"><span>PLACEHOLDER: Short silent clip 3 (the team chooses) · tap opens the full video on YouTube</span></li>
+          </ul>
+          <p class="note">Tap a clip to watch the full video on YouTube. YouTube may set cookies.</p>
+        </div>
+        <div class="step-art reveal">
+          <div class="device">
+            <img src="img/screen-watch.webp" width="540" height="1160" loading="lazy"
+                 alt="Sample screen with made-up data: the Watch tab in Ask Vera, with painted short videos such as Is it perimenopause? The early signs, Changing periods in perimenopause, and Hot flashes." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Support person -->
+    <section class="step paint paint-c" id="bring" aria-labelledby="h-support">
+      <div class="wrap step-grid flip">
+        <div class="step-copy reveal">
+          <h2 id="h-support">Bring someone along.</h2>
+          <p>Invite someone you trust. You choose what they see.</p>
+        </div>
+        <div class="step-art reveal">
+          <div class="art-pair">
+            <div class="device">
+              <img src="img/screen-support.webp" width="540" height="1150" loading="lazy"
+                   alt="Sample screen with made-up data: What James can see. Nothing is shared until you turn it on. Changes apply straight away, including things already logged, and they are not told when you change something. Four switches, all on: How you've been feeling, Your sleep and energy, Your cycle, and Your HRT, each with a line on what it shares." />
+            </div>
+            <img class="inset" src="img/inset-support.webp" width="540" height="348" loading="lazy"
+                 alt="Sample screen with made-up data, part of Sarah's Home screen: a card that says James added a note about you. Nothing else on your phone changed. Buttons: Read the note, and Got it." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. The report: the showpiece -->
+    <section class="report paint paint-report" id="report" aria-labelledby="h-report">
+      <div class="wrap">
+        <div class="report-head reveal">
+          <h2 id="h-report">Take it to your doctor.</h2>
+          <p>A clear summary to take to your appointment. Easy to share.</p>
+        </div>
+        <div class="report-main reveal">
+          <a class="page-link" href="img/report-1-full.webp" target="_blank" rel="noopener" aria-label="Open sample report page 1, full size, in a new tab">
+            <!-- Two pictures, each with its own true alt: the whole page on a laptop, the top of the page on a phone. Only one is shown (CSS), so only one is read. -->
+            <img class="paper report-wide" src="img/report-1.webp" width="900" height="1352" loading="lazy"
+                 alt="Sample report page 1 of 7, made-up data for Sarah, 48, perimenopause, 6 Sep to 4 Dec 2026: what she wants help with, 90 days at a glance with her bleeding and an estrogen patch change from 25 to 50 mcg, her most noted symptoms, and what she is on: an estrogen patch, 50 mcg, and a progesterone tablet that she takes only on some days each month. Also in her profile: 2 conditions and 2 other medicines." />
+            <img class="paper report-narrow" src="img/report-1-top.webp" width="720" height="937" loading="lazy"
+                 alt="Top of sample report page 1 of 7, made-up data for Sarah, 48, perimenopause, 6 Sep to 4 Dec 2026: what she wants help with, 90 days at a glance with her bleeding and an estrogen patch change from 25 to 50 mcg, and her most noted symptoms." />
+          </a>
+          <p class="crop-hint">Top of page 1. Tap any page to open it full size.</p>
+          <p class="mock-note mock-note-block">MOCKUP NOTE: the team is fixing the page 1 'since 14 Aug' wording under the 50 mcg patch before this goes live.</p>
+        </div>
+        <p class="swipe-hint" id="swipe-hint">More pages from the same report. Swipe or scroll sideways, tap a page to open it full size.</p>
+        <div class="report-row" role="region" aria-labelledby="swipe-hint" tabindex="0">
+          <a class="page-link" href="img/report-4-full.webp" target="_blank" rel="noopener" aria-label="Open sample report page 4, full size, in a new tab"><img class="paper" src="img/report-4.webp" width="600" height="901" loading="lazy" alt="Sample report page 4 of 7, made-up data: effect on daily life week by week, her cycle lengths and periods, and her sleep and energy." /></a>
+          <a class="page-link" href="img/report-5-full.webp" target="_blank" rel="noopener" aria-label="Open sample report page 5, full size, in a new tab"><img class="paper" src="img/report-5.webp" width="600" height="901" loading="lazy" alt="Sample report page 5 of 7, made-up data: sleep quality and energy charts, movement, and food and drink." /></a>
+          <a class="page-link" href="img/report-6-full.webp" target="_blank" rel="noopener" aria-label="Open sample report page 6, full size, in a new tab"><img class="paper" src="img/report-6.webp" width="600" height="901" loading="lazy" alt="Sample report page 6 of 7, made-up data: taking her HRT, an HRT timeline from starting HRT on 14 Aug 2026 to the patch change on 13 Nov 2026, and her own notes word for word." /></a>
+          <a class="page-link" href="img/report-7-full.webp" target="_blank" rel="noopener" aria-label="Open sample report page 7, full size, in a new tab"><img class="paper" src="img/report-7.webp" width="600" height="901" loading="lazy" alt="Sample report page 7 of 7, made-up data: notes written by her support person, James." /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Laugh with us -->
+    <section class="step paint paint-a" id="laugh" aria-labelledby="h-laugh">
+      <div class="wrap narrow reveal">
+        <h2 id="h-laugh">Laugh with us.</h2>
+        <div class="ph ph-video"><span>PLACEHOLDER: One Bella vs Peri episode, tap to play (only once it is public)</span></div>
+      </div>
+    </section>
+
+    <!-- 10. Who made this -->
+    <section class="step paint paint-b" id="who" aria-labelledby="h-who">
+      <div class="wrap step-grid founder-grid">
+        <div class="step-copy reveal">
+          <h2 id="h-who">Who made this.</h2>
+          <p class="founder-name">Elvera van Rooyen, founder</p>
+          <div class="ph ph-quote"><span>PLACEHOLDER: [Elvera's three lines on why she built Verity, in her own words, from the video script. The team supplies them.]</span></div>
+          <p>No pharma money. We don't sell HRT or supplements.</p>
+          <p class="link-list"><a class="textlink" href="#facts">Where our facts come from</a><a class="textlink" href="#about">More about us</a></p>
+        </div>
+        <div class="step-art reveal">
+          <img class="founder-photo" src="img/founder.webp" width="600" height="750" loading="lazy"
+               alt="Elvera van Rooyen, founder of Verity, outdoors by the sea, looking to one side with a gentle smile." />
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. For the people around her: each card opens its own short page -->
+    <section class="step paint paint-c" id="around" aria-labelledby="h-around">
+      <div class="wrap reveal">
+        <h2 id="h-around" class="center">For the people around you.</h2>
+        <ul class="aud-cards">
+          <li><a class="aud-card" href="#support" aria-label="Read more: for partners and support people"><strong>Partners and support people</strong><span class="aud-go">Read more <span aria-hidden="true">→</span></span></a></li>
+          <li><a class="aud-card" href="#clinicians" aria-label="Read more: for clinicians"><strong>Clinicians</strong><span class="aud-go">Read more <span aria-hidden="true">→</span></span></a></li>
+          <li><a class="aud-card" href="#workplaces" aria-label="Read more: for workplaces"><strong>Workplaces</strong><span class="aud-go">Read more <span aria-hidden="true">→</span></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 12. Get it and share it -->
+    <section class="getit" id="get" aria-labelledby="h-get">
+      <div class="wrap reveal">
+        <h2 id="h-get" class="center">Your body's truth, in your hands.</h2>
+        <div class="get-grid">
+          <div class="get-card">
+            <p class="get-label">Free on iPhone</p>
+            <a class="store-badge-apple" href="https://apps.apple.com/app/id6809762705" target="_blank" rel="noopener">
+              <img src="../../assets/app-store-badge.svg" width="168" height="56" loading="lazy" alt="Download on the App Store" />
+            </a>
+            <div class="ph ph-play"><span>PLACEHOLDER: The Google Play button goes here. It appears the day Verity is on Android phones.</span></div>
+          </div>
+          <figure class="get-card get-qr">
+            <span class="qr-tile"><img src="../../assets/app-store-qr.svg" width="120" height="120" loading="lazy" alt="QR code that opens Verity on the App Store. Scan it with your phone camera." /></span>
+            <figcaption>On a laptop? Scan with your phone.</figcaption>
+          </figure>
+          <div class="get-card">
+            <button class="btn btn-secondary share-btn" type="button" id="shareBtn" aria-controls="shareNote" aria-expanded="false">Send Verity to a friend</button>
+            <p class="mock-note share-note" id="shareNote" role="status" hidden>MOCKUP: this will open your phone's share sheet, so you can send Verity to a friend.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Questions -->
+    <section id="faq" class="step" aria-labelledby="h-faq">
+      <div class="wrap">
+        <h2 id="h-faq" class="center">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Is Vera a doctor?</summary>
+            <div><p>No. Vera is a companion that shares general information from cited sources — not medical advice, diagnosis or treatment. Live Ask Vera is AI and can be wrong. Always consult a qualified healthcare professional for medical decisions.</p></div>
+          </details>
+          <details>
+            <summary>Do I need an account to use it?</summary>
+            <div><p>No. Verity works offline in local-only mode. An account is optional and only needed if you want to sync across devices or back up your data.</p></div>
+          </details>
+          <details>
+            <summary>Where is my data stored?</summary>
+            <div><p>On your device by default — you can use Verity with no account at all. If you sign in, your logs are sent over an encrypted connection and kept on our server in Cape Town, South Africa, where only your account can see them. We never sell your data or share it with advertisers, and you can delete your account and your data in the app.</p></div>
+          </details>
+          <details>
+            <summary>Does Verity send my data to an AI?</summary>
+            <div><p>Only if you use live Ask Vera. Ready Ask Vera answers come from a cited library right on your device — no AI, nothing sent. When you ask live Vera a question, we send it to Anthropic, the company behind the AI, in the United States, with a little context so the answer fits you: your age, life stage, whether you're on HRT and for how long, your most common symptoms of the last 2 weeks, the last few messages of the chat, and your eating pattern if you log food. Never your name or email. You agree to this before your first question. Live answers are AI-generated and can be wrong. We never use your health data to train any AI.</p></div>
+          </details>
+          <details>
+            <summary>Who is Verity for?</summary>
+            <div><p>Women worldwide, aged 18 and over, at any hormonal life stage — with a special focus on perimenopause, menopause and postmenopause, including women on or considering HRT, and the people who support them.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+   </div>
+
+   <!-- ============ Own pages (hash views). Each is a placeholder page: nothing here is written yet. ============ -->
+
+   <section class="view" data-view="about" aria-labelledby="h-about" hidden>
+     <div class="wrap view-wrap">
+       <a class="back-link" href="#who"><span aria-hidden="true">←</span> Back to the home page</a>
+       <h1 id="h-about" tabindex="-1">About Verity</h1>
+       <p class="view-lede">Verity is a free wellness app for midlife.</p>
+       <p class="brandline view-brandline">Your body's truth, in your hands.</p>
+       <p class="founder-name">Elvera van Rooyen, founder</p>
+       <p>No pharma money. We don't sell HRT or supplements.</p>
+       <div class="ph ph-view"><span>PLACEHOLDER: Why Elvera built Verity, in her own words (the team supplies them).</span></div>
+       <div class="ph ph-view"><span>PLACEHOLDER: The rest of this page is not written yet. It will tell Verity's story in plain words.</span></div>
+       <p class="link-list"><a class="textlink" href="#facts">Where our facts come from</a></p>
+       <a class="back-link back-link-end" href="#who"><span aria-hidden="true">←</span> Back to the home page</a>
+     </div>
+   </section>
+
+   <section class="view" data-view="support" aria-labelledby="h-support-page" hidden>
+     <div class="wrap view-wrap">
+       <a class="back-link" href="#around"><span aria-hidden="true">←</span> Back to the home page</a>
+       <h1 id="h-support-page" tabindex="-1">For partners and support people</h1>
+       <p class="view-lede">She invites someone she trusts. She chooses what they see.</p>
+       <div class="ph ph-view"><span>PLACEHOLDER: What a support person can see and do in Verity, and how they are invited. Page not written yet.</span></div>
+       <a class="back-link back-link-end" href="#around"><span aria-hidden="true">←</span> Back to the home page</a>
+     </div>
+   </section>
+
+   <section class="view" data-view="clinicians" aria-labelledby="h-clinicians" hidden>
+     <div class="wrap view-wrap">
+       <a class="back-link" href="#around"><span aria-hidden="true">←</span> Back to the home page</a>
+       <h1 id="h-clinicians" tabindex="-1">For clinicians</h1>
+       <div class="ph ph-view"><span>PLACEHOLDER: What this page tells clinicians about Verity and the report a patient may bring to them. Page not written yet.</span></div>
+       <p class="link-list"><a class="textlink" href="#report">See the sample report</a><a class="textlink" href="#facts">Where our facts come from</a></p>
+       <a class="back-link back-link-end" href="#around"><span aria-hidden="true">←</span> Back to the home page</a>
+     </div>
+   </section>
+
+   <section class="view" data-view="workplaces" aria-labelledby="h-workplaces" hidden>
+     <div class="wrap view-wrap">
+       <a class="back-link" href="#around"><span aria-hidden="true">←</span> Back to the home page</a>
+       <h1 id="h-workplaces" tabindex="-1">For workplaces</h1>
+       <div class="ph ph-view"><span>PLACEHOLDER: What this page tells employers and workplaces about Verity. Page not written yet.</span></div>
+       <a class="back-link back-link-end" href="#around"><span aria-hidden="true">←</span> Back to the home page</a>
+     </div>
+   </section>
+
+   <section class="view" data-view="facts" aria-labelledby="h-facts" hidden>
+     <div class="wrap view-wrap">
+       <a class="back-link" href="#who"><span aria-hidden="true">←</span> Back to the home page</a>
+       <h1 id="h-facts" tabindex="-1">Where our facts come from</h1>
+       <p class="view-lede">Ask Vera has 250 ready answers, and each one shows its sources.</p>
+       <div class="ph ph-view"><span>PLACEHOLDER: How we choose our sources, and the list of sources behind Vera's answers. Page not written yet.</span></div>
+       <a class="back-link back-link-end" href="#who"><span aria-hidden="true">←</span> Back to the home page</a>
+     </div>
+   </section>
+  </main>
+
+  <!-- 14. Footer -->
+  <footer class="site-footer mock-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home" aria-label="Verity home page">
+            <img class="brand-mark" src="../../favicon-96.png" width="26" height="26" alt="" loading="lazy" />
+            <span class="wordmark">Verity</span>
+          </a>
+          <p class="footer-brandline">Your body's truth, in your hands.</p>
+          <p class="footer-email">Email us: <span class="email-text">support@veritywomen.com</span></p>
+          <p>Verity Women (Pty) Ltd · 2026/890689/07</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#about">About us</a>
+          <a href="#support">For partners and support people</a>
+          <a href="#clinicians">For clinicians</a>
+          <a href="#workplaces">For workplaces</a>
+          <a href="#facts">Where our facts come from</a>
+          <a href="#faq">Questions</a>
+          <a href="https://veritywomen.com/privacy/" target="_blank" rel="noopener">Privacy</a>
+          <a href="https://veritywomen.com/terms/" target="_blank" rel="noopener">Terms</a>
+          <a href="https://veritywomen.com/delete-account/" target="_blank" rel="noopener">Delete account</a>
+          <a href="https://veritywomen.com/consumer-health-data/" target="_blank" rel="noopener">Consumer health data</a>
+        </nav>
+      </div>
+      <div class="ph ph-badge"><span>PLACEHOLDER: Gabsor badge: EU and UK representative (hosted on our site, links to Gabsor)</span></div>
+      <div class="footer-bottom">
+        <p>Verity is a wellness app, not a medical device. It does not diagnose.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 15. Mock cookie banner -->
+  <div class="cookie" id="cookie" role="region" aria-label="Cookie choice">
+    <p>We use Google Analytics to count visits, only if you accept. <a href="https://veritywomen.com/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
+    <div class="cookie-btns">
+      <button class="btn cookie-btn" type="button" data-cookie="accept">Accept</button>
+      <button class="btn cookie-btn" type="button" data-cookie="reject">Reject</button>
+    </div>
+  </div>
+
+  <script src="mock.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+/* =========================================================================
+   Verity home v2 — MOCKUP ONLY (4 Dec 2026). Not live. Never copy to the server.
+   Builds on ../../styles.css (same tokens, header, footer, FAQ, buttons).
+   Font sizes are in rem so a larger browser text size scales the whole page.
+   ========================================================================= */
+
+/* ---------- Colour tokens and the Light/Dark override ----------
+   Three states, as the host page and the in-page switch need:
+   - no data-theme on <html>: follow the system (prefers-color-scheme), same as the live site;
+   - :root[data-theme="dark"]: dark, whatever the system says;
+   - :root[data-theme="light"]: light, whatever the system says.
+   ../../styles.css is live and is not edited, so its dark-mode token values are re-declared
+   here for the forced states. build-preview.mjs checks that every value below still matches
+   styles.css and fails if they drift. */
+:root {
+  /* Painted section washes (soft, low-alpha so text contrast stays on the base bg) */
+  --wash-plum: rgba(155, 93, 191, 0.16);
+  --wash-teal: rgba(77, 168, 176, 0.16);
+  --wash-rose: rgba(232, 160, 191, 0.20);
+  --wash-cream: rgba(255, 232, 190, 0.38);
+  --link: #6B2D8B;
+  --ph-border: #6B6070;
+  --ph-bg: rgba(255, 255, 255, 0.7);
+  --ph-ink: #3A3244;
+  --note-border: #A04A00;
+  --note-ink: #8A3F00;
+  --note-bg: #FFF3E8;
+  --bezel: #1D1724;
+  --bezel-ring: rgba(0, 0, 0, 0);
+  --paper-ring: #D8CCE8;
+  --btn-bg: #6B2D8B;
+  --btn-ink: #FFFFFF;
+  --btn-hover: #5A2476;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wash-plum: rgba(155, 93, 191, 0.18);
+    --wash-teal: rgba(77, 168, 176, 0.14);
+    --wash-rose: rgba(192, 96, 122, 0.16);
+    --wash-cream: rgba(255, 220, 160, 0.07);
+    --link: #C9A6E0;
+    --ph-border: #A090B0;
+    --ph-bg: rgba(44, 32, 64, 0.7);
+    --ph-ink: #E6DDEF;
+    --note-border: #FFB870;
+    --note-ink: #FFCC99;
+    --note-bg: #2E241A;
+    --bezel: #3A3246;
+    --bezel-ring: rgba(255, 255, 255, 0.22);
+    --paper-ring: rgba(255, 255, 255, 0.28);
+    /* plum on the dark page is under 3:1, so the main button turns light lilac with dark ink */
+    --btn-bg: #C9A6E0;
+    --btn-ink: #1A1224;
+    --btn-hover: #D9BFEA;
+  }
+}
+/* Forced dark: the mockup's own dark tokens (same as above) plus styles.css's dark tokens */
+:root[data-theme="dark"] {
+  --wash-plum: rgba(155, 93, 191, 0.18);
+  --wash-teal: rgba(77, 168, 176, 0.14);
+  --wash-rose: rgba(192, 96, 122, 0.16);
+  --wash-cream: rgba(255, 220, 160, 0.07);
+  --link: #C9A6E0;
+  --ph-border: #A090B0;
+  --ph-bg: rgba(44, 32, 64, 0.7);
+  --ph-ink: #E6DDEF;
+  --note-border: #FFB870;
+  --note-ink: #FFCC99;
+  --note-bg: #2E241A;
+  --bezel: #3A3246;
+  --bezel-ring: rgba(255, 255, 255, 0.22);
+  --paper-ring: rgba(255, 255, 255, 0.28);
+  --btn-bg: #C9A6E0;
+  --btn-ink: #1A1224;
+  --btn-hover: #D9BFEA;
+  /* styles.css dark */
+  --bg: #1A1A2E;
+  --surface: #231A30;
+  --surface-high: #2C2040;
+  --text-primary: #F0EAF6;
+  --text-second: #A090B0;
+  --text-light: #9C8CAC;
+  --separator: #2A1E38;
+  --border: #3D2E50;
+  --eyebrow-plum: #C9A6E0;
+  --eyebrow-teal: #4DA8B0;
+  --success-bg: #20321F;
+  --error-bg: #3A1E20;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 4px 12px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.4);
+  --fill-lavender: #2A2036;
+  --fill-mint: #16292E;
+  --fill-blush: #2E1D26;
+  --fill-cream: #2E2A1B;
+  --fill-sage: #1E2A1D;
+  --fill-morning: #2E241A;
+  --ink-on-fill: #F0EAF6;
+}
+/* Forced light: put back styles.css's light values for every token its dark block changes */
+:root[data-theme="light"] {
+  --bg: #FAF8FC;
+  --surface: #F2EDF7;
+  --surface-high: #FFFFFF;
+  --text-primary: #212121;
+  --text-second: #6B6070;
+  --text-light: #6E6377;
+  --separator: #E8E0F0;
+  --border: #D8CCE8;
+  --eyebrow-plum: #6B2D8B;
+  --eyebrow-teal: #006D77;
+  --success-bg: #E8F5E9;
+  --error-bg: #FFEBEE;
+  --shadow-card: 0 2px 8px rgba(107, 45, 139, 0.06),
+    0 8px 24px rgba(107, 45, 139, 0.06);
+  --shadow-lift: 0 4px 12px rgba(107, 45, 139, 0.10),
+    0 16px 40px rgba(107, 45, 139, 0.10);
+  --fill-lavender: #F2E8F7;
+  --fill-mint: #E0F5F7;
+  --fill-blush: #FCE4EC;
+  --fill-cream: #FFF8E7;
+  --fill-sage: #EDF7EC;
+  --fill-morning: #FFF3E8;
+  --ink-on-fill: #212121;
+}
+/* The one non-token dark rule in styles.css that the mockup uses (.btn-secondary).
+   The share button overrides its colours with !important, so this is belt and braces. */
+:root[data-theme="dark"] .btn-secondary { color: var(--eyebrow-plum); border-color: var(--eyebrow-plum); }
+:root[data-theme="dark"] .btn-secondary:hover { background: var(--surface-high); }
+:root[data-theme="light"] .btn-secondary { color: var(--plum); border-color: var(--plum); }
+:root[data-theme="light"] .btn-secondary:hover { background: var(--plum-light); }
+
+.skip-link { z-index: 400; display: inline-flex; align-items: center; min-height: 48px; }
+/* Report page 1: whole page on a laptop, the top of the page on a phone (each img has its own alt) */
+.report-narrow { display: none !important; }
+@media (max-width: 900px) {
+  .report-wide { display: none !important; }
+  .report-narrow { display: block !important; }
+}
+/* hidden always wins over a class that sets display (menu button, views, notes, banner) */
+[hidden] { display: none !important; }
+
+body { font-size: 1rem; line-height: 1.6; }
+a { color: var(--link); }
+
+/* ---------- 0. Mockup strip (with the mockup-only Light/Dark switch) ---------- */
+.mock-strip {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 300;
+  background: #3A1250; color: #FFFFFF;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px;
+  padding: 4px 16px; line-height: 1.4;
+  border-bottom: 2px dashed #FFCC80;
+}
+.mock-strip-text { margin: 0; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.02em; text-align: center; }
+.theme-switch { display: inline-flex; gap: 6px; }
+.theme-switch button {
+  min-width: 64px; min-height: 48px; padding: 0 14px;
+  font: inherit; font-size: 1rem; font-weight: 600; line-height: 1;
+  color: #FFFFFF; background: transparent;
+  border: 2px solid #FFFFFF; border-radius: var(--r-pill); cursor: pointer;
+}
+.theme-switch button[aria-pressed="true"] { background: #FFFFFF; color: #3A1250; }
+.theme-switch button[aria-pressed="true"]::before { content: "\2713\00a0"; }
+.theme-switch button:hover { background: rgba(255, 255, 255, 0.16); }
+.theme-switch button[aria-pressed="true"]:hover { background: #FFFFFF; }
+.theme-switch button:focus-visible { outline: 3px solid #FFCC80; outline-offset: 2px; }
+
+/* ---------- Header ---------- */
+.mock-header { position: relative; }
+.mock-header .nav { gap: var(--s-md); flex-wrap: wrap; height: auto; min-height: 68px; padding-top: 8px; padding-bottom: 8px; }
+.mock-header .nav-toggle { border-color: var(--ph-border); } /* edge >= 3:1 in both modes (styles.css --border is ~1.4:1) */
+.mock-header .nav-links { margin-left: auto; gap: var(--s-md); }
+.mock-header .nav-links a {
+  font-size: 1rem; color: var(--text-primary); min-height: 48px;
+  display: inline-flex; align-items: center; padding: 0 4px;
+}
+.mock-nav-cta { min-height: 48px; padding: 0 18px; white-space: nowrap; }
+.mock-header .brand { min-height: 48px; }
+.btn-primary { background: var(--btn-bg); color: var(--btn-ink); }
+.btn-primary:hover { background: var(--btn-hover); color: var(--btn-ink); }
+/* sections land below the sticky mockup strip */
+#main [id] { scroll-margin-top: 72px; }
+#main:focus { outline: none; }
+.view h1:focus, #main h2[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- Painted backgrounds ---------- */
+.paint { position: relative; overflow: clip; isolation: isolate; }
+.paint::before, .paint::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  border-radius: 50%; filter: blur(48px);
+}
+.paint-hero { background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%); }
+.paint-hero::before { width: 620px; height: 520px; right: -140px; top: -80px; background: radial-gradient(circle at 40% 40%, var(--wash-plum), transparent 70%); }
+.paint-hero::after  { width: 520px; height: 420px; left: -180px; bottom: -120px; background: radial-gradient(circle, var(--wash-teal), transparent 70%); }
+.paint-a::before { width: 520px; height: 420px; left: -160px; top: 10%; background: radial-gradient(circle, var(--wash-rose), transparent 70%); }
+.paint-a::after  { width: 440px; height: 380px; right: -140px; bottom: 0; background: radial-gradient(circle, var(--wash-cream), transparent 70%); }
+.paint-b { background: var(--surface); }
+.paint-b::before { width: 520px; height: 460px; right: -160px; top: 0; background: radial-gradient(circle, var(--wash-teal), transparent 70%); }
+.paint-b::after  { width: 420px; height: 360px; left: -140px; bottom: -40px; background: radial-gradient(circle, var(--wash-plum), transparent 70%); }
+.paint-c::before { width: 560px; height: 460px; left: -180px; bottom: -60px; background: radial-gradient(circle, var(--wash-plum), transparent 70%); }
+.paint-c::after  { width: 420px; height: 360px; right: -120px; top: 0; background: radial-gradient(circle, var(--wash-rose), transparent 70%); }
+.paint-report { background: linear-gradient(160deg, var(--surface) 0%, var(--bg) 60%); }
+.paint-report::before { width: 700px; height: 600px; left: 50%; top: -120px; transform: translateX(-50%); background: radial-gradient(circle, var(--wash-cream), transparent 70%); }
+.paint-report::after { width: 520px; height: 460px; right: -160px; bottom: 0; background: radial-gradient(circle, var(--wash-teal), transparent 70%); }
+
+/* ---------- 1. First screen ---------- */
+.hero2 { padding: 32px 0 64px; }
+.hero2 .device { width: min(250px, 78vw); }
+.hero2-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--s-xxl); align-items: center; }
+.kicker {
+  display: block; margin: 0 0 var(--s-md); font-size: 1rem; font-weight: 600; line-height: 1.4;
+  letter-spacing: 0.04em; color: var(--eyebrow-teal);
+}
+.hero2 h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.12; margin-bottom: var(--s-lg); }
+.lede2 { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); color: var(--text-primary); max-width: 40ch; margin: 0 0 var(--s-lg); }
+.hero2 .get-label, .getit .get-label { font-size: 1.0625rem; font-weight: 500; margin: 0 0 var(--s-md); color: var(--text-primary); }
+.brandline {
+  margin: var(--s-xl) 0 0; font-size: 1.125rem; font-style: italic; color: var(--eyebrow-plum);
+}
+/* Five jump links: each a 48px-tall pill */
+.jump-links ul { list-style: none; margin: 0 0 var(--s-lg); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-sm); }
+.jump-links a {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px;
+  font-size: 1rem; font-weight: 500; color: var(--link); text-decoration: none;
+  background: var(--surface-high); border: 1.5px solid var(--ph-border); border-radius: var(--r-pill); /* edge >= 3:1 in both modes */
+}
+.jump-links a:hover { border-color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+/* One quiet line for everyone else */
+.others { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: var(--s-lg) 0 0; font-size: 1rem; color: var(--text-primary); }
+.others-q { margin-right: 4px; }
+.others a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 2px; color: var(--link); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.others .dot { color: var(--text-second); }
+.mock-footer .footer-brandline { font-style: italic; }
+.hero2-art { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--s-md); }
+.hero2-art figcaption { display: flex; flex-direction: column; align-items: center; gap: var(--s-sm); text-align: center; max-width: 300px; }
+.cap { display: inline-flex; align-items: center; gap: 10px; font-size: 1.0625rem; font-weight: 500; color: var(--text-primary); }
+
+/* Device frame: pictures stay light in both modes; the bezel is neutral */
+.device {
+  position: relative; width: min(270px, 78vw); margin: 0 auto;
+  padding: 9px; border-radius: 40px; background: var(--bezel);
+  box-shadow: 0 0 0 1px var(--bezel-ring), 0 10px 24px rgba(40, 20, 60, 0.16), 0 30px 60px rgba(40, 20, 60, 0.18);
+}
+.device img { width: 100%; height: auto; border-radius: 31px; display: block; background: #FAF8FC; }
+.play-btn {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(58, 18, 80, 0.82); color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); border: 2px dashed #FFCC80;
+}
+.play-btn svg { margin-left: 2px; }
+
+/* ---------- Mockup notes and placeholders ---------- */
+.mock-note {
+  display: inline-block; font-size: 1rem; line-height: 1.45; font-weight: 500;
+  color: var(--note-ink); background: var(--note-bg);
+  border: 2px dashed var(--note-border); border-radius: var(--r-md); padding: 8px 12px;
+}
+.mock-note-block { display: block; max-width: 640px; margin: var(--s-lg) auto 0; text-align: center; }
+.ph {
+  display: grid; place-items: center; text-align: center;
+  border: 2px dashed var(--ph-border); border-radius: var(--r-card);
+  background: var(--ph-bg); color: var(--ph-ink);
+  font-size: 1rem; font-weight: 500; line-height: 1.45; padding: var(--s-lg);
+}
+.ph-tall { aspect-ratio: 3 / 4; width: min(340px, 100%); margin: 0 auto; }
+.ph-video { aspect-ratio: 16 / 9; width: 100%; margin-top: var(--s-lg); }
+.ph-quote { margin: var(--s-md) 0 var(--s-lg); text-align: left; place-items: start; font-style: italic; }
+.ph-play { margin-top: var(--s-md); padding: var(--s-md); min-height: 56px; width: 100%; max-width: 280px; opacity: 1; }
+.ph-badge { margin-top: var(--s-lg); padding: var(--s-md); max-width: 460px; }
+.ph-clip { min-height: 120px; padding: var(--s-md); }
+
+/* ---------- Story steps ---------- */
+.step { padding: 88px 0; }
+.step-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-xxl); align-items: center; }
+.step-grid.flip .step-copy { order: 2; }
+.step-copy { max-width: 30rem; }
+.step-grid.flip .step-copy { justify-self: start; }
+.step-grid:not(.flip) .step-copy { justify-self: end; }
+.step h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.15; margin-bottom: var(--s-md); }
+.step-copy p { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--text-primary); margin: 0 0 var(--s-md); }
+.step-copy .note { font-size: 1rem; color: var(--text-second); }
+.center { text-align: center; }
+.narrow { max-width: 760px; }
+
+.quotes { list-style: none; margin: var(--s-lg) 0 0; padding: 0; display: grid; gap: var(--s-md); }
+.quotes li {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.35; font-weight: 500;
+  color: var(--text-primary); padding: var(--s-md) var(--s-lg);
+  background: var(--surface-high); border-radius: 22px 22px 22px 6px;
+  box-shadow: var(--shadow-card); border: 1px solid var(--separator);
+}
+.quotes li:nth-child(2) { margin-left: var(--s-xl); border-radius: 22px 22px 6px 22px; }
+
+.vera-portrait {
+  width: 150px; height: 150px; border-radius: 50%; object-fit: cover;
+  margin-bottom: var(--s-lg); box-shadow: var(--shadow-lift); border: 4px solid var(--surface-high);
+}
+
+.clip-tiles { list-style: none; margin: var(--s-lg) 0 var(--s-md); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-sm); }
+
+/* A small second picture beside a step's phone (it drops below when there is no room) */
+.art-pair { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: var(--s-lg); }
+.art-pair .device { margin: 0; }
+.inset {
+  display: block; width: min(220px, 100%); height: auto; border-radius: 16px; background: #FAF8FC;
+  box-shadow: 0 0 0 1px var(--paper-ring), 0 8px 20px rgba(40, 20, 60, 0.16);
+}
+
+/* ---------- 8. The report ---------- */
+.report { padding: 96px 0; }
+.report-head { text-align: center; max-width: 640px; margin: 0 auto var(--s-xl); }
+.report-head h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+.report-head p { font-size: clamp(1.0625rem, 1.6vw, 1.3rem); color: var(--text-primary); margin: 0; }
+.paper {
+  display: block; height: auto; background: #FFFFFF; border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--paper-ring), 0 12px 30px rgba(40, 20, 60, 0.14), 0 30px 70px rgba(40, 20, 60, 0.14);
+}
+.report-main .paper { width: min(560px, 100%); margin: 0 auto; }
+.page-link { display: block; flex: 0 0 auto; border-radius: 10px; }
+.page-link:hover { text-decoration: none; }
+.report-main .page-link { width: min(560px, 100%); margin: 0 auto; }
+.report-main .mock-note-block { margin-top: var(--s-md); }
+.crop-hint { display: none; text-align: center; margin: var(--s-md) 0 0; font-size: 1rem; color: var(--text-second); }
+.swipe-hint { text-align: center; margin: var(--s-xl) 0 var(--s-md); font-size: 1rem; color: var(--text-second); }
+.report-row {
+  display: flex; gap: var(--s-lg); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; padding: var(--s-md) var(--s-md) var(--s-xl);
+  scrollbar-width: thin;
+}
+/* lighter shadow in the row so the scroll box does not clip it into a grey band */
+.report-row .paper { flex: 0 0 auto; width: 260px; scroll-snap-align: center; box-shadow: 0 0 0 1px var(--paper-ring), 0 4px 12px rgba(40, 20, 60, 0.12); }
+.report-row:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+
+/* ---------- 10. Founder ---------- */
+.founder-name { font-weight: 600; }
+.founder-photo {
+  width: min(380px, 100%); height: auto; margin: 0 auto; border-radius: 28px;
+  box-shadow: var(--shadow-lift); display: block;
+}
+.textlink { color: var(--link); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 48px; }
+
+/* ---------- 11. Audience cards ---------- */
+.aud-cards { list-style: none; margin: var(--s-xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-lg); }
+.aud-card {
+  display: flex; flex-direction: column; gap: var(--s-xs); min-height: 120px; justify-content: center;
+  padding: var(--s-lg); border-radius: var(--r-card); background: var(--surface-high);
+  border: 1.5px solid var(--ph-border); box-shadow: var(--shadow-card); color: var(--text-primary); /* edge >= 3:1 in both modes */
+}
+.aud-cards strong { font-size: 1.1875rem; font-weight: 600; }
+a.aud-card { height: 100%; text-decoration: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+a.aud-card:hover { border-color: var(--link); box-shadow: var(--shadow-lift); text-decoration: none; }
+.aud-go { font-size: 1rem; font-weight: 500; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Own pages (hash views) ---------- */
+.view { padding: var(--s-xl) 0 var(--s-xxl); min-height: 60vh; }
+.view-wrap { max-width: 760px; }
+.view h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.15; margin: var(--s-lg) 0 var(--s-lg); }
+.view p { font-size: 1.0625rem; color: var(--text-primary); margin: 0 0 var(--s-md); }
+.view .view-lede { font-size: clamp(1.125rem, 1.8vw, 1.3rem); }
+.view .view-brandline { margin: 0 0 var(--s-lg); }
+.ph-view { margin: var(--s-lg) 0; min-height: 140px; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 4px;
+  font-size: 1.0625rem; font-weight: 500; color: var(--link);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.back-link-end { margin-top: var(--s-lg); }
+.link-list { display: flex; flex-wrap: wrap; gap: 0 var(--s-lg); }
+
+/* ---------- 12. Get it ---------- */
+.getit { padding: 88px 0; background: linear-gradient(135deg, var(--plum), var(--teal)); }
+.getit h2 { color: #FFFFFF; font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+.get-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-lg); margin-top: var(--s-xl); }
+.get-card {
+  margin: 0; background: #FFFFFF; color: #212121; border-radius: var(--r-card);
+  padding: var(--s-lg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.getit .get-card .get-label { color: #212121; }
+.get-card .ph { --ph-border: #6B6070; --ph-bg: #F2EDF7; --ph-ink: #3A3244; }
+.get-card .mock-note { --note-ink: #8A3F00; --note-bg: #FFF3E8; --note-border: #A04A00; margin-top: var(--s-md); }
+.get-qr .qr-tile img { width: 120px; height: 120px; }
+.get-qr figcaption { margin-top: var(--s-md); font-size: 1.0625rem; color: #3A3244; font-weight: 500; }
+.share-note { margin-top: var(--s-md); }
+/* an open phone menu sits above the cookie banner (250); the strip (300) stays on top */
+.menu-open .mock-header { z-index: 260; }
+.share-btn { color: #6B2D8B !important; border-color: #6B2D8B !important; background: #FFFFFF !important; min-height: 52px; height: auto; line-height: 1.3; padding: 12px 24px; font-size: 1.0625rem; text-align: center; }
+.share-btn:hover { background: #F2E8F7 !important; }
+
+/* ---------- 13. FAQ ---------- */
+#faq .faq summary { min-height: 56px; font-size: 1.0625rem; }
+#faq .faq details > div { color: var(--text-primary); }
+#faq .faq summary::after { color: var(--link); }
+
+/* ---------- 14. Footer ---------- */
+.mock-footer .footer-brand p { font-size: 1rem; color: var(--text-primary); }
+.mock-footer .footer-links a { font-size: 1rem; color: var(--text-primary); min-height: 48px; min-width: 48px; text-decoration: underline; text-underline-offset: 3px; }
+.mock-footer .footer-bottom { color: var(--text-primary); font-size: 1rem; }
+.mock-footer .footer-brand .brand { min-height: 48px; }
+.email-text { font-weight: 500; -webkit-user-select: all; user-select: all; overflow-wrap: anywhere; }
+.mock-footer .footer-links { max-width: 640px; }
+
+/* ---------- 15. Cookie banner (mock) ---------- */
+.cookie {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 250;
+  max-width: 720px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-md);
+  background: var(--surface-high); color: var(--text-primary);
+  border: 1.5px solid var(--border); border-radius: var(--r-card);
+  padding: var(--s-md) var(--s-lg); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+.cookie[hidden] { display: none; }
+.cookie p { margin: 0; font-size: 1rem; flex: 1 1 240px; }
+.cookie p a { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.cookie-btns { display: flex; gap: var(--s-sm); flex: 1 1 220px; }
+/* Two equal buttons: same size, same weight, same colours */
+.cookie-btn { flex: 1 1 0; background: transparent; color: var(--link); border-color: var(--link); }
+.cookie-btn:hover { background: var(--surface); }
+
+/* ---------- Scroll-in (only when JS runs and motion is welcome) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .js .reveal.is-in { opacity: 1; transform: none; }
+}
+
+/* ---------- Phone layout ---------- */
+@media (max-width: 900px) {
+  .hero2 { padding: 32px 0 56px; }
+  .hero2-grid, .step-grid { grid-template-columns: 1fr; gap: var(--s-xl); }
+  .step-grid.flip .step-copy { order: 0; }
+  .step-copy, .step-grid:not(.flip) .step-copy, .step-grid.flip .step-copy { justify-self: stretch; max-width: none; }
+  .step { padding: 64px 0; }
+  .report { padding: 64px 0; }
+  .aud-cards, .get-grid { grid-template-columns: 1fr; }
+  .clip-tiles { grid-template-columns: 1fr; }
+  .ph-clip { min-height: 88px; }
+  .quotes li:nth-child(2) { margin-left: var(--s-md); }
+  .get-qr { display: none; } /* on a phone she is already on the device */
+
+  /* First screen on a phone: same order as on a laptop (label and headline, sentence, jump
+     links, button, the line for everyone else), then the Sample picture. */
+  .hero2 { padding: 20px 0 48px; }
+  .hero2-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-xl); }
+  .hero2 h1 { font-size: 1.95rem; margin-bottom: var(--s-md); }
+  /* Very large text on a narrow phone: the headline stops growing at 13vw, so "Something's" fits
+     on one line and lines break only between words. At normal text size 1.95rem is the smaller. */
+  .hero2 h1 { font-size: min(1.95rem, 13vw); }
+  .hero2-copy > * { min-width: 0; }
+  .jump-links a { max-width: 100%; }
+  .lede2 { margin-bottom: var(--s-md); }
+  .hero2 .device { width: min(260px, 76vw); }
+  .hero-get { margin-bottom: var(--s-sm) !important; }
+
+  /* Report: page 1 shows its top half at full width; tap opens the whole page */
+  .report-main .paper, .report-main .page-link { width: 100%; }
+  .crop-hint { display: block; }
+
+  /* Founder: photo first */
+  .founder-grid .step-art { order: -1; }
+
+  /* Phone menu: brand, Get the app, Menu. The menu opens as a list under the header. */
+  .mock-header .nav-links { margin-left: 0; }
+  .mock-header .nav-links.open { top: 100%; gap: 0; padding: var(--s-sm) var(--s-lg) var(--s-md); z-index: 120; box-shadow: var(--shadow-lift); }
+  .mock-header .nav-links.open a { width: 100%; font-size: 1.0625rem; }
+  .mock-nav-cta { margin-left: auto; }
+  .mock-header .nav-toggle { width: 48px; height: 48px; flex: none; }
+
+  /* Compact cookie banner */
+  .cookie { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); padding: 12px 14px; gap: 10px; }
+  .cookie p { flex-basis: 100%; line-height: 1.4; }
+  .cookie-btns { flex-basis: 100%; }
+  .cookie-btn { min-height: 48px; padding: 0 12px; }
+}
+/* Phones: the strip stays one row (48px buttons), so it takes as little of the screen as it can */
+@media (max-width: 560px) {
+  .mock-strip { justify-content: space-between; padding: 4px 12px; gap: 4px 8px; }
+  .mock-strip-text { text-align: left; }
+  .mock-for, .mock-date { display: none; }
+  .theme-switch button { min-width: 56px; padding: 0 12px; }
+  /* the line for everyone else: question on its own line, links without the dots, so no dot
+     is left hanging at the end of a line */
+  .others { gap: 0 12px; }
+  .others-q { flex-basis: 100%; margin: 0; }
+  .others .dot { display: none; }
+}
+@media (max-width: 420px) {
+  .wrap { padding: 0 20px; }
+  .device { width: min(260px, 76vw); }
+  .report-row .paper { width: 230px; }
+  .nav { height: auto; min-height: 64px; }
+  .mock-header .wordmark { letter-spacing: 0.1em; }
+  .mock-header .nav { gap: var(--s-sm); }
+  .mock-nav-cta { padding: 0 14px; }
+}
+@media (max-width: 380px) {
+  .mock-header .wordmark { letter-spacing: 0.05em; }
+  .mock-header .brand { gap: 8px; }
+}
+
+/* MOCKUP NOTE inside a story step keeps the note colours and size */
+.step-copy p.mock-note { color: var(--note-ink); font-size: 1rem; }
