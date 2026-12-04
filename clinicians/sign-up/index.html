@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign up to review — Verity Women</title>
+  <meta name="description" content="Sign up to review the answers in the Verity app's Ask Vera library." />
+  <meta name="theme-color" content="#6B2D8B" />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://veritywomen.com/clinicians/sign-up/" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261130a" />
+  <link rel="stylesheet" href="/clinicians/clinicians.css?v=20261204a" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="Verity home">
+        <img class="brand-mark" src="/favicon-96.png" width="30" height="30" alt="" />
+        <span class="wordmark">Verity</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a class="btn btn-primary nav-cta" href="https://apps.apple.com/app/id6809762705">Get the app</a>
+      </nav>
+      <a class="hub-mobile-home" href="/">Home</a>
+    </div>
+  </header>
+
+
+  <main id="main" class="hub">
+    <div class="wrap">
+      <article class="hub-body">
+        <h1>Sign up to review</h1>
+        <div id="hub-intro">
+          <p>Tell us who you are and how you'd like to be credited. Every question on this page needs an answer.</p>
+        </div>
+
+        <form class="hub-form" id="hub-signup" method="post" novalidate data-api-base="https://api.veritywomen.com">
+          <div class="hub-summary" id="hub-summary" role="alert" aria-live="assertive"></div>
+
+          <div class="hub-field" data-field="name">
+            <label class="hub-label" for="name">Full name</label>
+            <input class="hub-input" id="name" name="name" type="text" autocomplete="name" maxlength="200" aria-describedby="err-name" />
+            <span class="hub-error" id="err-name"></span>
+          </div>
+
+          <div class="hub-field" data-field="email">
+            <label class="hub-label" for="email">Email</label>
+            <span class="hub-help" id="help-email">We'll send your sign-in link here.</span>
+            <input class="hub-input" id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="help-email err-email" />
+            <span class="hub-error" id="err-email"></span>
+          </div>
+
+            <fieldset class="hub-field" data-field="profession" aria-describedby="err-profession">
+              <legend>Profession</legend>
+              <div class="hub-options">
+                <label class="hub-option"><input type="radio" name="profession" value="doctor" /> <span>Doctor</span></label>
+                <label class="hub-option"><input type="radio" name="profession" value="nurse" /> <span>Nurse</span></label>
+                <label class="hub-option"><input type="radio" name="profession" value="pharmacist" /> <span>Pharmacist</span></label>
+                <label class="hub-option"><input type="radio" name="profession" value="dietitian" /> <span>Dietitian</span></label>
+                <label class="hub-option"><input type="radio" name="profession" value="physiotherapist" /> <span>Physiotherapist</span></label>
+                <label class="hub-option"><input type="radio" name="profession" value="psychologist" /> <span>Psychologist</span></label>
+                <label class="hub-option"><input type="radio" name="profession" value="other" /> <span>Other</span></label>
+              </div>
+              <span class="hub-error" id="err-profession"></span>
+            </fieldset>
+
+            <div class="hub-field hub-other" id="profession-other-wrap" data-field="professionOther" hidden>
+              <label class="hub-label" for="profession-other">Your profession</label>
+              <input class="hub-input" id="profession-other" name="professionOther" type="text" maxlength="120" aria-describedby="err-professionOther" />
+              <span class="hub-error" id="err-professionOther"></span>
+            </div>
+
+          <div class="hub-field" data-field="registerCountry">
+            <label class="hub-label" for="registerCountry">Country where you are registered</label>
+            <div class="hub-select-wrap">
+              <select class="hub-select" id="registerCountry" name="registerCountry" autocomplete="country" aria-describedby="err-registerCountry">
+                <option value="">Choose a country</option>
+                <option value="AF">Afghanistan</option>
+                <option value="AX">Åland Islands</option>
+                <option value="AL">Albania</option>
+                <option value="DZ">Algeria</option>
+                <option value="AS">American Samoa</option>
+                <option value="AD">Andorra</option>
+                <option value="AO">Angola</option>
+                <option value="AI">Anguilla</option>
+                <option value="AQ">Antarctica</option>
+                <option value="AG">Antigua &amp; Barbuda</option>
+                <option value="AR">Argentina</option>
+                <option value="AM">Armenia</option>
+                <option value="AW">Aruba</option>
+                <option value="AU">Australia</option>
+                <option value="AT">Austria</option>
+                <option value="AZ">Azerbaijan</option>
+                <option value="BS">Bahamas</option>
+                <option value="BH">Bahrain</option>
+                <option value="BD">Bangladesh</option>
+                <option value="BB">Barbados</option>
+                <option value="BY">Belarus</option>
+                <option value="BE">Belgium</option>
+                <option value="BZ">Belize</option>
+                <option value="BJ">Benin</option>
+                <option value="BM">Bermuda</option>
+                <option value="BT">Bhutan</option>
+                <option value="BO">Bolivia</option>
+                <option value="BA">Bosnia &amp; Herzegovina</option>
+                <option value="BW">Botswana</option>
+                <option value="BV">Bouvet Island</option>
+                <option value="BR">Brazil</option>
+                <option value="IO">British Indian Ocean Territory</option>
+                <option value="VG">British Virgin Islands</option>
+                <option value="BN">Brunei</option>
+                <option value="BG">Bulgaria</option>
+                <option value="BF">Burkina Faso</option>
+                <option value="BI">Burundi</option>
+                <option value="KH">Cambodia</option>
+                <option value="CM">Cameroon</option>
+                <option value="CA">Canada</option>
+                <option value="CV">Cape Verde</option>
+                <option value="BQ">Caribbean Netherlands</option>
+                <option value="KY">Cayman Islands</option>
+                <option value="CF">Central African Republic</option>
+                <option value="TD">Chad</option>
+                <option value="CL">Chile</option>
+                <option value="CN">China</option>
+                <option value="CX">Christmas Island</option>
+                <option value="CC">Cocos (Keeling) Islands</option>
+                <option value="CO">Colombia</option>
+                <option value="KM">Comoros</option>
+                <option value="CG">Congo - Brazzaville</option>
+                <option value="CD">Congo - Kinshasa</option>
+                <option value="CK">Cook Islands</option>
+                <option value="CR">Costa Rica</option>
+                <option value="CI">Côte d’Ivoire</option>
+                <option value="HR">Croatia</option>
+                <option value="CU">Cuba</option>
+                <option value="CW">Curaçao</option>
+                <option value="CY">Cyprus</option>
+                <option value="CZ">Czechia</option>
+                <option value="DK">Denmark</option>
+                <option value="DJ">Djibouti</option>
+                <option value="DM">Dominica</option>
+                <option value="DO">Dominican Republic</option>
+                <option value="EC">Ecuador</option>
+                <option value="EG">Egypt</option>
+                <option value="SV">El Salvador</option>
+                <option value="GQ">Equatorial Guinea</option>
+                <option value="ER">Eritrea</option>
+                <option value="EE">Estonia</option>
+                <option value="SZ">Eswatini</option>
+                <option value="ET">Ethiopia</option>
+                <option value="FK">Falkland Islands</option>
+                <option value="FO">Faroe Islands</option>
+                <option value="FJ">Fiji</option>
+                <option value="FI">Finland</option>
+                <option value="FR">France</option>
+                <option value="GF">French Guiana</option>
+                <option value="PF">French Polynesia</option>
+                <option value="TF">French Southern Territories</option>
+                <option value="GA">Gabon</option>
+                <option value="GM">Gambia</option>
+                <option value="GE">Georgia</option>
+                <option value="DE">Germany</option>
+                <option value="GH">Ghana</option>
+                <option value="GI">Gibraltar</option>
+                <option value="GR">Greece</option>
+                <option value="GL">Greenland</option>
+                <option value="GD">Grenada</option>
+                <option value="GP">Guadeloupe</option>
+                <option value="GU">Guam</option>
+                <option value="GT">Guatemala</option>
+                <option value="GG">Guernsey</option>
+                <option value="GN">Guinea</option>
+                <option value="GW">Guinea-Bissau</option>
+                <option value="GY">Guyana</option>
+                <option value="HT">Haiti</option>
+                <option value="HM">Heard &amp; McDonald Islands</option>
+                <option value="HN">Honduras</option>
+                <option value="HK">Hong Kong SAR China</option>
+                <option value="HU">Hungary</option>
+                <option value="IS">Iceland</option>
+                <option value="IN">India</option>
+                <option value="ID">Indonesia</option>
+                <option value="IR">Iran</option>
+                <option value="IQ">Iraq</option>
+                <option value="IE">Ireland</option>
+                <option value="IM">Isle of Man</option>
+                <option value="IL">Israel</option>
+                <option value="IT">Italy</option>
+                <option value="JM">Jamaica</option>
+                <option value="JP">Japan</option>
+                <option value="JE">Jersey</option>
+                <option value="JO">Jordan</option>
+                <option value="KZ">Kazakhstan</option>
+                <option value="KE">Kenya</option>
+                <option value="KI">Kiribati</option>
+                <option value="KW">Kuwait</option>
+                <option value="KG">Kyrgyzstan</option>
+                <option value="LA">Laos</option>
+                <option value="LV">Latvia</option>
+                <option value="LB">Lebanon</option>
+                <option value="LS">Lesotho</option>
+                <option value="LR">Liberia</option>
+                <option value="LY">Libya</option>
+                <option value="LI">Liechtenstein</option>
+                <option value="LT">Lithuania</option>
+                <option value="LU">Luxembourg</option>
+                <option value="MO">Macao SAR China</option>
+                <option value="MG">Madagascar</option>
+                <option value="MW">Malawi</option>
+                <option value="MY">Malaysia</option>
+                <option value="MV">Maldives</option>
+                <option value="ML">Mali</option>
+                <option value="MT">Malta</option>
+                <option value="MH">Marshall Islands</option>
+                <option value="MQ">Martinique</option>
+                <option value="MR">Mauritania</option>
+                <option value="MU">Mauritius</option>
+                <option value="YT">Mayotte</option>
+                <option value="MX">Mexico</option>
+                <option value="FM">Micronesia</option>
+                <option value="MD">Moldova</option>
+                <option value="MC">Monaco</option>
+                <option value="MN">Mongolia</option>
+                <option value="ME">Montenegro</option>
+                <option value="MS">Montserrat</option>
+                <option value="MA">Morocco</option>
+                <option value="MZ">Mozambique</option>
+                <option value="MM">Myanmar (Burma)</option>
+                <option value="NA">Namibia</option>
+                <option value="NR">Nauru</option>
+                <option value="NP">Nepal</option>
+                <option value="NL">Netherlands</option>
+                <option value="NC">New Caledonia</option>
+                <option value="NZ">New Zealand</option>
+                <option value="NI">Nicaragua</option>
+                <option value="NE">Niger</option>
+                <option value="NG">Nigeria</option>
+                <option value="NU">Niue</option>
+                <option value="NF">Norfolk Island</option>
+                <option value="KP">North Korea</option>
+                <option value="MK">North Macedonia</option>
+                <option value="MP">Northern Mariana Islands</option>
+                <option value="NO">Norway</option>
+                <option value="OM">Oman</option>
+                <option value="PK">Pakistan</option>
+                <option value="PW">Palau</option>
+                <option value="PS">Palestinian Territories</option>
+                <option value="PA">Panama</option>
+                <option value="PG">Papua New Guinea</option>
+                <option value="PY">Paraguay</option>
+                <option value="PE">Peru</option>
+                <option value="PH">Philippines</option>
+                <option value="PN">Pitcairn Islands</option>
+                <option value="PL">Poland</option>
+                <option value="PT">Portugal</option>
+                <option value="PR">Puerto Rico</option>
+                <option value="QA">Qatar</option>
+                <option value="RE">Réunion</option>
+                <option value="RO">Romania</option>
+                <option value="RU">Russia</option>
+                <option value="RW">Rwanda</option>
+                <option value="WS">Samoa</option>
+                <option value="SM">San Marino</option>
+                <option value="ST">São Tomé &amp; Príncipe</option>
+                <option value="SA">Saudi Arabia</option>
+                <option value="SN">Senegal</option>
+                <option value="RS">Serbia</option>
+                <option value="SC">Seychelles</option>
+                <option value="SL">Sierra Leone</option>
+                <option value="SG">Singapore</option>
+                <option value="SX">Sint Maarten</option>
+                <option value="SK">Slovakia</option>
+                <option value="SI">Slovenia</option>
+                <option value="SB">Solomon Islands</option>
+                <option value="SO">Somalia</option>
+                <option value="ZA">South Africa</option>
+                <option value="GS">South Georgia &amp; South Sandwich Islands</option>
+                <option value="KR">South Korea</option>
+                <option value="SS">South Sudan</option>
+                <option value="ES">Spain</option>
+                <option value="LK">Sri Lanka</option>
+                <option value="BL">St. Barthélemy</option>
+                <option value="SH">St. Helena</option>
+                <option value="KN">St. Kitts &amp; Nevis</option>
+                <option value="LC">St. Lucia</option>
+                <option value="MF">St. Martin</option>
+                <option value="PM">St. Pierre &amp; Miquelon</option>
+                <option value="VC">St. Vincent &amp; Grenadines</option>
+                <option value="SD">Sudan</option>
+                <option value="SR">Suriname</option>
+                <option value="SJ">Svalbard &amp; Jan Mayen</option>
+                <option value="SE">Sweden</option>
+                <option value="CH">Switzerland</option>
+                <option value="SY">Syria</option>
+                <option value="TW">Taiwan</option>
+                <option value="TJ">Tajikistan</option>
+                <option value="TZ">Tanzania</option>
+                <option value="TH">Thailand</option>
+                <option value="TL">Timor-Leste</option>
+                <option value="TG">Togo</option>
+                <option value="TK">Tokelau</option>
+                <option value="TO">Tonga</option>
+                <option value="TT">Trinidad &amp; Tobago</option>
+                <option value="TN">Tunisia</option>
+                <option value="TR">Türkiye</option>
+                <option value="TM">Turkmenistan</option>
+                <option value="TC">Turks &amp; Caicos Islands</option>
+                <option value="TV">Tuvalu</option>
+                <option value="UM">U.S. Outlying Islands</option>
+                <option value="VI">U.S. Virgin Islands</option>
+                <option value="UG">Uganda</option>
+                <option value="UA">Ukraine</option>
+                <option value="AE">United Arab Emirates</option>
+                <option value="GB">United Kingdom</option>
+                <option value="US">United States</option>
+                <option value="UY">Uruguay</option>
+                <option value="UZ">Uzbekistan</option>
+                <option value="VU">Vanuatu</option>
+                <option value="VA">Vatican City</option>
+                <option value="VE">Venezuela</option>
+                <option value="VN">Vietnam</option>
+                <option value="WF">Wallis &amp; Futuna</option>
+                <option value="EH">Western Sahara</option>
+                <option value="YE">Yemen</option>
+                <option value="ZM">Zambia</option>
+                <option value="ZW">Zimbabwe</option>
+              </select>
+            </div>
+            <span class="hub-error" id="err-registerCountry"></span>
+          </div>
+
+          <div class="hub-field" data-field="registerNumber">
+            <label class="hub-label" for="registerNumber">Registration number</label>
+            <span class="hub-help" id="help-registerNumber">So we can check your registration before we show your name.</span>
+            <input class="hub-input" id="registerNumber" name="registerNumber" type="text" autocomplete="off" maxlength="80" aria-describedby="help-registerNumber err-registerNumber" />
+            <span class="hub-error" id="err-registerNumber"></span>
+          </div>
+
+            <fieldset class="hub-field" data-field="creditChoice" aria-describedby="err-creditChoice">
+              <legend>How would you like to be credited?</legend>
+              <div class="hub-options">
+                <label class="hub-option"><input type="radio" name="creditChoice" value="app_and_website" /> <span>Named in the app and on the website</span></label>
+                <label class="hub-option"><input type="radio" name="creditChoice" value="website_only" /> <span>Named on the website only</span></label>
+                <label class="hub-option"><input type="radio" name="creditChoice" value="unnamed" /> <span>Not named</span></label>
+              </div>
+              <span class="hub-error" id="err-creditChoice"></span>
+            </fieldset>
+
+          <div class="hub-field" data-field="noConflicts">
+            <label class="hub-option" for="noConflicts"><input type="checkbox" id="noConflicts" name="noConflicts" aria-describedby="help-noConflicts err-noConflicts" /> <span>I am not paid by a pharmaceutical sponsor, an online HRT seller or a supplement seller.</span></label>
+            <span class="hub-help hub-help--after" id="help-noConflicts">If you prescribe HRT in your own clinic, you can still take part.</span>
+            <span class="hub-error" id="err-noConflicts"></span>
+          </div>
+
+            <fieldset class="hub-field" data-field="heardFrom" aria-describedby="err-heardFrom">
+              <legend>How did you hear about this?</legend>
+              <div class="hub-options">
+                <label class="hub-option"><input type="radio" name="heardFrom" value="linkedin" /> <span>LinkedIn</span></label>
+                <label class="hub-option"><input type="radio" name="heardFrom" value="patient_or_woman_i_know" /> <span>My patient or a woman I know</span></label>
+                <label class="hub-option"><input type="radio" name="heardFrom" value="verity_email" /> <span>An email from Verity</span></label>
+                <label class="hub-option"><input type="radio" name="heardFrom" value="instagram" /> <span>Instagram</span></label>
+                <label class="hub-option"><input type="radio" name="heardFrom" value="facebook" /> <span>Facebook</span></label>
+                <label class="hub-option"><input type="radio" name="heardFrom" value="other" /> <span>Other</span></label>
+              </div>
+              <span class="hub-error" id="err-heardFrom"></span>
+            </fieldset>
+
+          <!-- CONSENT: final wording comes from Lux (legal). While data-consent-version="draft",
+               clinicians.js sends NOTHING and shows "Sign-up isn't open yet." Replace the text and
+               set the real version together. Do not publish this page with the draft block. -->
+          <div class="hub-consent" id="hub-consent" data-consent-version="draft">
+            <p><strong>DRAFT</strong> — the wording about how we keep your details goes here (from Lux). This page must not go live without it.</p>
+          </div>
+
+          <button class="btn btn-primary hub-submit" id="hub-submit" type="submit">Sign up</button>
+          <div class="hub-status" id="hub-status" role="status" aria-live="polite"></div>
+        </form>
+
+        <p class="hub-back"><a href="/clinicians/">Back to how reviewing works</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Verity home">
+            <img class="brand-mark" src="/favicon-96.png" width="26" height="26" alt="" />
+            <span class="wordmark">Verity</span>
+          </a>
+          <p>Your body's truth, in your hands.</p>
+          <div class="footer-social">
+            <p class="footer-social-label">Follow us</p>
+            <ul class="social-icons">
+              <li><a class="social-icon social-icon--facebook" data-social="facebook" href="https://www.facebook.com/veritywomen" target="_blank" rel="noopener noreferrer" aria-label="Verity on Facebook"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#0866FF"/><path fill="#FFFFFF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245A12 12 0 0 1 9.101 23.691Z"/></svg></a></li>
+              <li><a class="social-icon social-icon--instagram" data-social="instagram" href="https://www.instagram.com/veritywomen/" target="_blank" rel="noopener noreferrer" aria-label="Verity on Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+              <li><a class="social-icon social-icon--linkedin" data-social="linkedin" href="https://www.linkedin.com/company/verity-women/" target="_blank" rel="noopener noreferrer" aria-label="Verity on LinkedIn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+              <li><a class="social-icon social-icon--x" data-social="x" href="https://x.com/veritywomenapp" target="_blank" rel="noopener noreferrer" aria-label="Verity on X"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+              <li><a class="social-icon social-icon--youtube" data-social="youtube" href="https://www.youtube.com/@VerityWomen" target="_blank" rel="noopener noreferrer" aria-label="Verity on YouTube"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/consumer-health-data">Consumer Health Data Privacy Policy</a>
+          <a href="/terms">Terms</a>
+          <a href="/delete-account">Delete your account</a>
+          <a href="/help/">Get help now</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Verity. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/clinicians/clinicians.js?v=20261204a" defer></script>
+</body>
+</html>
