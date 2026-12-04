@@ -6,7 +6,8 @@
   <title>Review Vera's answers — Verity Women</title>
   <meta name="description" content="Registered clinicians: help Verity Women check the 250 questions and answers in the Verity app. Pick a small set, read each answer with its sources, and mark it reviewed or suggest changes." />
   <meta name="theme-color" content="#6B2D8B" />
-  <meta name="robots" content="index, follow" />
+  <!-- remove when sign-up is open: this page links to a form that cannot sign anyone up yet -->
+  <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://veritywomen.com/clinicians/" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -35,13 +36,14 @@
   </header>
 
 
-  <main id="main" class="hub">
+  <!-- data-progress: "off" = never ask the API for the count (the route isn't live yet). Set "on" when it is. -->
+  <main id="main" class="hub" data-progress="off" data-api-base="https://api.veritywomen.com">
     <div class="wrap">
       <article class="hub-body">
         <h1>Help us check Vera's answers</h1>
-        <p class="hub-lede">Verity is a warm, private hormonal-health companion for women in midlife and the years around it. Vera is the app's guide.</p>
-        <!-- Filled only from GET {data-api-base}/clinicians/public/progress. Hidden while loading, on any failure, or on a malformed answer. -->
-        <p class="hub-progress" id="hub-progress" data-api-base="https://api.veritywomen.com" role="status" hidden></p>
+        <p class="hub-lede">Verity is a wellness companion app for women in midlife, through perimenopause and menopause. Vera is the app's guide.</p>
+        <!-- Filled only from GET {data-api-base}/clinicians/public/progress, and only when data-progress="on". Hidden while loading, on any failure, or on a malformed answer. -->
+        <p class="hub-progress" id="hub-progress" hidden></p>
 
         <h2>What we're asking</h2>
         <p>The app has a library of 250 questions and answers, called Ask Vera. We wrote them from published sources.</p>
@@ -51,11 +53,10 @@
         <ol class="hub-steps">
           <li>Sign up, using the button at the end of this page.</li>
           <li>Pick a batch: a small set of 5 to 10 questions.</li>
-          <li>Read each question and its answer exactly as women see it in the app, with its sources.</li>
+          <li>Read each question and its answer, with its sources.</li>
           <li>Mark each answer &ldquo;Reviewed, OK&rdquo; or &ldquo;Changes suggested&rdquo;. If you suggest changes, add your notes and sources.</li>
         </ol>
         <p>You have 14 days to finish a batch. We send you one reminder email. If it isn't finished by then, it goes back to open so another clinician can take it.</p>
-        <p>Anyone can see how many answers have been reviewed so far.</p>
 
         <h2>How credit works</h2>
         <p>You choose how we credit you:</p>
