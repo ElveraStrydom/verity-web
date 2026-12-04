@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles.css?v=20261130a" />
-  <link rel="stylesheet" href="/clinicians/clinicians.css?v=20261204a" />
+  <link rel="stylesheet" href="/clinicians/clinicians.css?v=20261204b" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,8 +39,12 @@
     <div class="wrap">
       <article class="hub-body">
         <h1>Sign up to review</h1>
+        <!-- Shown only while #hub-consent is data-consent-version="draft" (clinicians.js hides it once a
+             real version is set), so nobody fills the whole form before learning it cannot send. -->
+        <p class="hub-closed" id="hub-closed">Sign-up isn't open yet, so this form can't send anything. Please come back soon.</p>
         <div id="hub-intro">
-          <p>Tell us who you are and how you'd like to be credited. Every question on this page needs an answer.</p>
+          <p>Reviewing is unpaid. Our thank-you is credit: your name and profession with the answers you review, if you want it.</p>
+          <p>Tell us who you are and how you'd like to be credited. Every question needs an answer, except the last one.</p>
         </div>
 
         <form class="hub-form" id="hub-signup" method="post" novalidate data-api-base="https://api.veritywomen.com">
@@ -341,11 +345,16 @@
             <fieldset class="hub-field" data-field="creditChoice">
               <legend>How would you like to be credited?</legend>
               <div class="hub-options">
-                <label class="hub-option"><input type="radio" id="opt-creditChoice-app_and_website" name="creditChoice" value="app_and_website" aria-describedby="err-creditChoice" /> <span>Named in the app and on the website</span></label>
-                <label class="hub-option"><input type="radio" id="opt-creditChoice-website_only" name="creditChoice" value="website_only" aria-describedby="err-creditChoice" /> <span>Named on the website only</span></label>
-                <label class="hub-option"><input type="radio" id="opt-creditChoice-unnamed" name="creditChoice" value="unnamed" aria-describedby="err-creditChoice" /> <span>Not named</span></label>
+                <label class="hub-option"><input type="radio" id="opt-creditChoice-app_and_website" name="creditChoice" value="app_and_website" aria-describedby="help-creditChoice err-creditChoice" /> <span>Show my name and profession with the answers I review, in the app and on the website</span></label>
+                <label class="hub-option"><input type="radio" id="opt-creditChoice-website_only" name="creditChoice" value="website_only" aria-describedby="help-creditChoice err-creditChoice" /> <span>Show my name and profession on the website only</span></label>
+                <label class="hub-option"><input type="radio" id="opt-creditChoice-unnamed" name="creditChoice" value="unnamed" aria-describedby="help-creditChoice err-creditChoice" /> <span>Don't show my name</span></label>
               </div>
               <span class="hub-error" id="err-creditChoice"></span>
+              <div class="hub-help hub-help--after" id="help-creditChoice">
+                <p>Your name appears only after we have checked your registration. You can change this or delete your hub account at any time.</p>
+                <!-- endorsement line: Lux to confirm exact words -->
+                <p>Your name is not an endorsement of Verity.</p>
+              </div>
             </fieldset>
 
           <div class="hub-field" data-field="noConflicts">
@@ -355,23 +364,24 @@
           </div>
 
             <fieldset class="hub-field" data-field="heardFrom">
-              <legend>How did you hear about this?</legend>
+              <legend>How did you hear about this? <span class="hub-optional">(optional)</span></legend>
               <div class="hub-options">
-                <label class="hub-option"><input type="radio" id="opt-heardFrom-linkedin" name="heardFrom" value="linkedin" aria-describedby="err-heardFrom" /> <span>LinkedIn</span></label>
-                <label class="hub-option"><input type="radio" id="opt-heardFrom-patient_or_woman_i_know" name="heardFrom" value="patient_or_woman_i_know" aria-describedby="err-heardFrom" /> <span>My patient or a woman I know</span></label>
-                <label class="hub-option"><input type="radio" id="opt-heardFrom-verity_email" name="heardFrom" value="verity_email" aria-describedby="err-heardFrom" /> <span>An email from Verity</span></label>
-                <label class="hub-option"><input type="radio" id="opt-heardFrom-instagram" name="heardFrom" value="instagram" aria-describedby="err-heardFrom" /> <span>Instagram</span></label>
-                <label class="hub-option"><input type="radio" id="opt-heardFrom-facebook" name="heardFrom" value="facebook" aria-describedby="err-heardFrom" /> <span>Facebook</span></label>
-                <label class="hub-option"><input type="radio" id="opt-heardFrom-other" name="heardFrom" value="other" aria-describedby="err-heardFrom" /> <span>Other</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-linkedin" name="heardFrom" value="linkedin" /> <span>LinkedIn</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-patient_or_woman_i_know" name="heardFrom" value="patient_or_woman_i_know" /> <span>My patient or a woman I know</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-verity_email" name="heardFrom" value="verity_email" /> <span>An email from Verity</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-instagram" name="heardFrom" value="instagram" /> <span>Instagram</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-facebook" name="heardFrom" value="facebook" /> <span>Facebook</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-other" name="heardFrom" value="other" /> <span>Other</span></label>
               </div>
-              <span class="hub-error" id="err-heardFrom"></span>
             </fieldset>
 
-          <!-- CONSENT: final wording comes from Lux (legal). While data-consent-version="draft",
-               clinicians.js sends NOTHING and shows "Sign-up isn't open yet." Replace the text and
-               set the real version together. Do not publish this page with the draft block. -->
+          <!-- NOTICE (not a tick box): wording is Lux's of 4 Dec 2026. Set the real
+               data-consent-version only after Lux's yes on this pasted text AND Pierre's
+               POST /clinicians/signup route is live. While it is "draft", clinicians.js sends
+               NOTHING, shows the "Sign-up isn't open yet" line at the top, and answers the
+               button with "Sign-up isn't open yet…". -->
           <div class="hub-consent" id="hub-consent" data-consent-version="draft">
-            <p><strong>DRAFT</strong> — the wording about how we keep your details goes here (from Lux). This page must not go live without it.</p>
+            <p>We keep your name, email, profession, registration number and country to check your registration and run your reviews. Your registration number is never shown to anyone outside Verity. Read how we look after it in our <a href="/privacy/">Privacy Policy</a>.</p>
           </div>
 
           <button class="btn btn-primary hub-submit" id="hub-submit" type="submit">Sign up</button>
@@ -417,6 +427,6 @@
       </div>
     </div>
   </footer>
-  <script src="/clinicians/clinicians.js?v=20261204a" defer></script>
+  <script src="/clinicians/clinicians.js?v=20261204b" defer></script>
 </body>
 </html>

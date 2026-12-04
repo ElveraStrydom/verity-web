@@ -68,6 +68,19 @@
   var submitLabel = submit.textContent;
   var sending = false;
 
+  function consentVersion() {
+    return consent ? (consent.getAttribute("data-consent-version") || "").trim() : "";
+  }
+  function isClosed() {
+    var v = consentVersion();
+    return !v || v === "draft";
+  }
+
+  // The "Sign-up isn't open yet" line at the top shows only while the version is "draft"
+  // (or missing). It is in the HTML so it also shows if this script fails to load.
+  var closedNote = document.getElementById("hub-closed");
+  if (closedNote) closedNote.hidden = !isClosed();
+
   var MSG = {
     name: "Add your full name so we know who is reviewing.",
     emailMissing: "Add your email so we can contact you.",
@@ -78,8 +91,7 @@
     registerNumber: "Add your registration number so we can check it.",
     creditChoice: "Choose how you would like to be credited.",
     noConflicts: "You can take part only if this is true for you.",
-    heardFrom: "Choose how you heard about this.",
-    draft: "Sign-up isn't open yet.",
+    draft: "Sign-up isn't open yet, so nothing was sent. Your answers are still here.",
     failed: "We couldn't send this just now. Nothing you typed is lost. Please try again in a moment."
   };
 
@@ -148,12 +160,12 @@
     if (!v.registerNumber) problems.push({ key: "registerNumber", msg: MSG.registerNumber });
     if (!v.creditChoice) problems.push({ key: "creditChoice", msg: MSG.creditChoice });
     if (!v.noConflicts) problems.push({ key: "noConflicts", msg: MSG.noConflicts });
-    if (!v.heardFrom) problems.push({ key: "heardFrom", msg: MSG.heardFrom });
+    // heardFrom is optional (Elvera, 4 Dec 2026): never checked here.
     return problems;
   }
 
   var ALL_KEYS = ["name", "email", "profession", "professionOther", "registerCountry",
-    "registerNumber", "creditChoice", "noConflicts", "heardFrom"];
+    "registerNumber", "creditChoice", "noConflicts"];
 
   function focusTarget(key) {
     var p = fieldParts(key);
@@ -223,7 +235,7 @@
     h.tabIndex = -1;
     h.textContent = "Thank you.";
     var p = document.createElement("p");
-    p.textContent = "We have your details.";
+    p.textContent = "We'll email you when the board opens.";
     done.appendChild(h);
     done.appendChild(p);
     form.parentNode.replaceChild(done, form);
@@ -249,13 +261,6 @@
     e.preventDefault();
     if (sending) return;
 
-    // Safety catch: with no consent wording, nothing is ever sent.
-    var consentVersion = consent ? (consent.getAttribute("data-consent-version") || "").trim() : "";
-    if (!consentVersion || consentVersion === "draft") {
-      say(MSG.draft, "draft");
-      return;
-    }
-
     say("", null);
     var v = readValues();
     var problems = check(v);
@@ -269,6 +274,14 @@
     summary.textContent = "";
     summary.hidden = true;
 
+    // Safety catch: while the consent version is "draft" (or missing), nothing is ever sent.
+    // It runs after the checks so the answers can still be checked; the top line already
+    // warned that sign-up isn't open.
+    if (isClosed()) {
+      say(MSG.draft, "draft");
+      return;
+    }
+
     var body = {
       name: v.name,
       email: v.email,
@@ -278,8 +291,10 @@
       registerCountry: v.registerCountry,
       creditChoice: v.creditChoice,
       noConflicts: true,
-      heardFrom: v.heardFrom,
-      consentVersion: consentVersion
+      // Optional: sent as null (never omitted, never "") when not answered, so the server
+      // always sees the key and "not answered" has one spelling.
+      heardFrom: v.heardFrom || null,
+      consentVersion: consentVersion()
     };
 
     setSending(true);
