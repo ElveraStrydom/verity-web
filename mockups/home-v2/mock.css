@@ -129,7 +129,13 @@
 :root[data-theme="light"] .btn-secondary { color: var(--plum); border-color: var(--plum); }
 :root[data-theme="light"] .btn-secondary:hover { background: var(--plum-light); }
 
-.skip-link { z-index: 400; }
+.skip-link { z-index: 400; display: inline-flex; align-items: center; min-height: 48px; }
+/* Report page 1: whole page on a laptop, the top of the page on a phone (each img has its own alt) */
+.report-narrow { display: none !important; }
+@media (max-width: 900px) {
+  .report-wide { display: none !important; }
+  .report-narrow { display: block !important; }
+}
 /* hidden always wins over a class that sets display (menu button, views, notes, banner) */
 [hidden] { display: none !important; }
 
@@ -435,8 +441,10 @@ a.aud-card:hover { border-color: var(--link); box-shadow: var(--shadow-lift); te
   .hero2 { padding: 20px 0 48px; }
   .hero2-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-xl); }
   .hero2 h1 { font-size: 1.95rem; margin-bottom: var(--s-md); }
-  /* very large text on a narrow phone: a long word breaks instead of running off the screen */
-  .hero2-copy, .hero2-copy * { overflow-wrap: break-word; min-width: 0; }
+  /* Very large text on a narrow phone: the headline stops growing at 13vw, so "Something's" fits
+     on one line and lines break only between words. At normal text size 1.95rem is the smaller. */
+  .hero2 h1 { font-size: min(1.95rem, 13vw); }
+  .hero2-copy > * { min-width: 0; }
   .jump-links a { max-width: 100%; }
   .lede2 { margin-bottom: var(--s-md); }
   .hero2 .device { width: min(260px, 76vw); }

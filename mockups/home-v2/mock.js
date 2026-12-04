@@ -55,6 +55,16 @@
   var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
   var lastHomeY = 0;
   var onView = false;
+  /* Each history entry gets a number in history.state, so route() can tell a step Back
+     (a smaller number) from a new tap. homeN is the entry she left the home page from. */
+  var seq = 0, curN = 0, homeN = null;
+  function stamp() {
+    var st = history.state;
+    if (st && typeof st.verityN === 'number') { seq = Math.max(seq, st.verityN); return st.verityN; }
+    seq += 1;
+    try { history.replaceState({ verityN: seq }, ''); } catch (err) { /* ignore */ }
+    return seq;
+  }
 
   function jump(y) {
     try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
@@ -67,9 +77,16 @@
     var view = null;
     views.forEach(function (v) { if (v.getAttribute('data-view') === name) view = v; });
     setMenu(false);
+    var n = stamp();
+    var stepBack = n < curN;
+    var leavingFromN = curN;
+    curN = n;
 
     if (view) {
-      if (!onView) lastHomeY = window.pageYOffset;
+      // Remember where she was on the home page, whichever link brought her here
+      // (first screen, header menu, cards, footer). A cold address has no home entry.
+      if (!onView && !initial) { lastHomeY = window.pageYOffset; homeN = leavingFromN; }
+      if (initial) homeN = null;
       home.hidden = true;
       views.forEach(function (v) { v.hidden = v !== view; });
       onView = true;
@@ -87,7 +104,9 @@
     document.title = BASE_TITLE;
 
     var target = name && name !== 'home' ? document.getElementById(name) : null;
-    if (target && home.contains(target) && target !== home) {
+    if (wasOnView && stepBack && homeN !== null && n <= homeN) {
+      jump(lastHomeY); // Back (link or browser) from an own page: where she tapped from
+    } else if (target && home.contains(target) && target !== home) {
       target.scrollIntoView({ block: 'start', behavior: 'instant' });
       if (wasOnView) {
         var heading = target.querySelector('h2, h1');
@@ -105,6 +124,16 @@
     }
   }
   window.addEventListener('hashchange', function () { route(false); });
+
+  /* "Back to the home page": one step back through history to where she tapped from.
+     Opened cold (no home page behind it), it opens the top of the home page. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.back-link');
+    if (!a || !onView) return;
+    e.preventDefault();
+    if (homeN !== null && homeN < curN) history.go(homeN - curN);
+    else location.hash = 'home';
+  });
   route(true);
 
   /* Skip link: move focus to the page content without changing the address,
