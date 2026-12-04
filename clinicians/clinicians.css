@@ -1,0 +1,162 @@
+/* Clinician review hub (/clinicians/ and /clinicians/sign-up/). Page-local styles only; the
+   shared tokens, header and footer come from /styles.css. Added 2026-12-04.
+   Contrast: every colour pair below was measured in light AND dark (see the branch's check
+   script). Two site tokens are too dark on the dark page for a form, so this file adds:
+   --hub-control (input/radio borders, >= 3:1 on page and field), --hub-focus (focus ring),
+   --hub-error (error text), --hub-link (links). */
+
+:root {
+  --hub-control: #7A6A86;
+  --hub-control-on: var(--plum);
+  --hub-focus: #006D77;
+  --hub-error: #B71C1C;
+  --hub-link: var(--plum);
+  --hub-draft: #8A4B00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hub-control: #9A88AC;
+    --hub-control-on: #C9A6E0;
+    --hub-focus: #4DA8B0;
+    --hub-error: #FF9A9A;
+    --hub-link: #C9A6E0;
+    --hub-draft: #FFCC80;
+  }
+}
+
+.hub { padding: var(--s-xl) 0 var(--s-xxl); }
+.hub-body { max-width: 680px; margin: 0 auto; }
+.hub-body h1 { margin-bottom: var(--s-md); }
+.hub-body h2 { font-size: 1.35rem; margin: var(--s-xl) 0 var(--s-sm); }
+.hub-body p, .hub-body li { font-size: 1rem; color: var(--text-primary); }
+.hub-body p { margin: 0 0 var(--s-md); }
+.hub-body a:not(.btn) { color: var(--hub-link); text-decoration: underline; text-underline-offset: 2px; }
+.hub-lede { font-size: 1.125rem; }
+
+.hub :focus-visible { outline: 3px solid var(--hub-focus); outline-offset: 2px; }
+
+/* Mobile: the shared nav hides below 900px and these pages have no menu script, so show a plain
+   Home link (same pattern as /help/). */
+.hub-mobile-home { display: none; }
+@media (max-width: 900px) {
+  .hub-mobile-home { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s-sm); color: var(--text-second); font-size: 1rem; }
+}
+
+.hub-progress {
+  display: inline-block; margin: 0 0 var(--s-md);
+  background: var(--fill-mint); color: var(--ink-on-fill);
+  border-radius: var(--r-md); padding: var(--s-sm) var(--s-md); font-weight: 500;
+}
+.hub-progress[hidden] { display: none; }
+
+.hub-steps { margin: 0 0 var(--s-md); padding-left: 1.4em; }
+.hub-steps li { margin: 0 0 var(--s-sm); padding-left: var(--s-xs); }
+.hub-list { margin: 0 0 var(--s-md); padding-left: 1.2em; }
+.hub-list li { margin: 0 0 var(--s-xs); }
+
+.hub-cta { margin: var(--s-xl) 0 0; }
+.hub-cta .btn { min-height: 52px; font-size: 1.0625rem; }
+@media (prefers-color-scheme: dark) {
+  /* The plum button is low-contrast against the dark page; a lilac edge makes it a 3:1 shape. */
+  .hub .btn-primary { border-color: #C9A6E0; }
+}
+
+/* ---------- Form ---------- */
+.hub-form { margin-top: var(--s-lg); }
+.hub-field { margin: 0 0 var(--s-lg); padding: 0; border: 0; min-width: 0; }
+.hub-label, .hub-field legend {
+  display: block; font-weight: 500; font-size: 1.0625rem; color: var(--text-primary);
+  margin: 0 0 var(--s-xs); padding: 0;
+}
+.hub-help { display: block; font-size: 1rem; color: var(--text-second); margin: 0 0 var(--s-sm); }
+.hub-input, .hub-select {
+  display: block; width: 100%; min-height: 52px; padding: 0 var(--s-md);
+  border: 2px solid var(--hub-control); border-radius: var(--r-md);
+  background: var(--surface-high); color: var(--text-primary);
+  font-family: inherit; font-size: 1rem;
+}
+.hub-input:focus-visible, .hub-select:focus-visible { outline: 3px solid var(--hub-focus); outline-offset: 2px; }
+.hub-select-wrap { position: relative; }
+.hub-select { appearance: none; -webkit-appearance: none; padding-right: 48px; }
+.hub-select-wrap::after {
+  content: ""; position: absolute; right: 20px; top: 50%; width: 10px; height: 10px;
+  border-right: 2px solid var(--text-primary); border-bottom: 2px solid var(--text-primary);
+  transform: translateY(-70%) rotate(45deg); pointer-events: none;
+}
+
+.hub-options { display: grid; gap: var(--s-sm); }
+.hub-option {
+  display: flex; align-items: center; gap: var(--s-md);
+  min-height: 52px; padding: var(--s-sm) var(--s-md);
+  border: 2px solid var(--hub-control); border-radius: var(--r-md);
+  background: var(--surface-high); color: var(--text-primary); cursor: pointer;
+  line-height: 1.35;
+}
+.hub-option:has(input:checked) { border-color: var(--hub-control-on); background: var(--fill-lavender); color: var(--ink-on-fill); }
+.hub-option:has(input:focus-visible) { outline: 3px solid var(--hub-focus); outline-offset: 2px; }
+.hub-option input {
+  appearance: none; -webkit-appearance: none; flex: none; margin: 0;
+  width: 24px; height: 24px; border: 2px solid var(--hub-control); background: var(--surface-high);
+  display: grid; place-items: center; cursor: pointer;
+}
+.hub-option input:focus-visible { outline: none; }
+.hub-option input[type="radio"] { border-radius: 50%; }
+.hub-option input[type="checkbox"] { border-radius: 6px; }
+.hub-option input:checked { border-color: var(--hub-control-on); }
+.hub-option input[type="radio"]:checked::before {
+  content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--hub-control-on);
+}
+.hub-option input[type="checkbox"]:checked { background: var(--hub-control-on); }
+.hub-option input[type="checkbox"]:checked::before {
+  content: ""; width: 6px; height: 12px; margin-top: -3px;
+  border-right: 3px solid var(--surface-high); border-bottom: 3px solid var(--surface-high);
+  transform: rotate(45deg);
+}
+.hub-other { margin-top: var(--s-sm); }
+.hub-other[hidden] { display: none; }
+
+.hub-error { display: block; color: var(--hub-error); font-size: 1rem; font-weight: 500; margin: var(--s-xs) 0 0; }
+.hub-error:empty { display: none; }
+.hub-field[data-invalid] .hub-input, .hub-field[data-invalid] .hub-select,
+.hub-field[data-invalid] .hub-option { border-color: var(--hub-error); }
+
+.hub-summary {
+  border: 2px solid var(--hub-error); border-radius: var(--r-md); padding: var(--s-md);
+  margin: 0 0 var(--s-lg); color: var(--text-primary); background: var(--surface-high);
+}
+.hub-summary:empty { display: none; }
+
+.hub-consent {
+  border: 2px dashed var(--hub-draft); border-radius: var(--r-md);
+  padding: var(--s-md); margin: 0 0 var(--s-lg); color: var(--text-primary); background: var(--surface-high);
+}
+.hub-consent strong { color: var(--hub-draft); }
+
+.hub-submit { width: 100%; min-height: 52px; font-size: 1.0625rem; }
+.hub-submit:disabled { cursor: wait; opacity: 1; background: var(--plum); transform: none; box-shadow: none; }
+/* The site's hover colour (--plum-mid) gives white text 4.46:1, just under AA, so on these pages
+   hover keeps the plum fill and only lifts. Measured 2026-12-04. */
+.hub .btn-primary:hover { background: var(--plum); }
+@media (min-width: 560px) { .hub-submit { width: auto; min-width: 200px; } }
+
+.hub-status { margin: var(--s-md) 0 0; font-size: 1rem; font-weight: 500; }
+.hub-status:empty { display: none; }
+.hub-status[data-state="err"] {
+  color: var(--text-primary); background: var(--surface-high);
+  border: 2px solid var(--hub-error); border-radius: var(--r-md); padding: var(--s-md);
+}
+.hub-status[data-state="draft"] {
+  color: var(--text-primary); background: var(--surface-high);
+  border: 2px solid var(--hub-draft); border-radius: var(--r-md); padding: var(--s-md);
+}
+
+.hub-done { background: var(--fill-sage); color: var(--ink-on-fill); border-radius: var(--r-card); padding: var(--s-lg); margin-top: var(--s-lg); }
+.hub-done h2 { margin-top: 0; }
+.hub-done p { color: var(--ink-on-fill); margin: 0; }
+
+.hub-back { margin-top: var(--s-xl); }
+.hub-back a { display: inline-flex; align-items: center; min-height: 48px; }
+.hub-help--after { margin: var(--s-sm) 0 0; }
+.hub-consent p:last-child { margin-bottom: 0; }
+/* Keep a focused field clear of the sticky site header when focus jumps to a problem. */
+.hub-form input, .hub-form select, .hub-done h2 { scroll-margin-top: 96px; }

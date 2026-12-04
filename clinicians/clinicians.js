@@ -1,0 +1,263 @@
+/* Clinician review hub — welcome-page progress line and the sign-up form.
+   No dependencies, no analytics, no cookies, no storage. Added 2026-12-04.
+   The API base comes from one place on each page: the data-api-base attribute. */
+(function () {
+  "use strict";
+
+  var TIMEOUT_MS = 15000;
+
+  function apiBaseOf(el) {
+    var base = (el && el.getAttribute("data-api-base")) || "";
+    return base.replace(/\/+$/, "");
+  }
+
+  function fetchWithTimeout(url, options) {
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = null;
+    if (ctrl) {
+      options.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
+    }
+    return fetch(url, options).then(
+      function (r) { if (timer) clearTimeout(timer); return r; },
+      function (e) { if (timer) clearTimeout(timer); throw e; }
+    );
+  }
+
+  function isCount(n) {
+    return typeof n === "number" && isFinite(n) && n >= 0 && Math.floor(n) === n;
+  }
+
+  // --- Welcome page: "N of 250 answers reviewed so far" ---------------------
+  // Shown ONLY from a well-formed answer. Loading, any failure or a malformed answer
+  // leave the line hidden: never a made-up or zero-by-default number.
+  var progress = document.getElementById("hub-progress");
+  if (progress && typeof fetch === "function") {
+    fetchWithTimeout(apiBaseOf(progress) + "/clinicians/public/progress", {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      credentials: "omit"
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error("status " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        if (!data || typeof data !== "object") return;
+        var total = data.total;
+        var reviewed = data.reviewed;
+        if (!isCount(total) || !isCount(reviewed) || total === 0 || reviewed > total) return;
+        progress.textContent = reviewed + " of " + total + " answers reviewed so far";
+        progress.hidden = false;
+      })
+      .catch(function () { /* stay hidden; nothing to show the visitor */ });
+  }
+
+  // --- Sign-up form ---------------------------------------------------------
+  var form = document.getElementById("hub-signup");
+  if (!form) return;
+
+  var consent = document.getElementById("hub-consent");
+  var summary = document.getElementById("hub-summary");
+  var status = document.getElementById("hub-status");
+  var submit = document.getElementById("hub-submit");
+  var otherWrap = document.getElementById("profession-other-wrap");
+  var otherInput = document.getElementById("profession-other");
+  var submitLabel = submit.textContent;
+  var sending = false;
+
+  var MSG = {
+    name: "Add your full name so we know who is reviewing.",
+    emailMissing: "Add your email so we can send your sign-in link.",
+    emailInvalid: "Check your email address. It should look like name@example.com.",
+    profession: "Choose your profession.",
+    professionOther: "Add your profession so we know what you do.",
+    registerCountry: "Choose the country where you are registered.",
+    registerNumber: "Add your registration number so we can check it.",
+    creditChoice: "Choose how you would like to be credited.",
+    noConflicts: "Tick this box to confirm it is true for you.",
+    heardFrom: "Choose how you heard about this.",
+    draft: "Sign-up isn't open yet.",
+    failed: "We couldn't send this just now. Nothing you typed is lost. Please try again in a moment."
+  };
+
+  function radioValue(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+
+  function syncOther() {
+    var isOther = radioValue("profession") === "other";
+    otherWrap.hidden = !isOther;
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="profession"]'), function (r) {
+    r.addEventListener("change", syncOther);
+  });
+  syncOther();
+
+  // Each check: the field wrapper, the element that takes focus, the element(s) marked invalid.
+  function fieldParts(key) {
+    var wrap = form.querySelector('[data-field="' + key + '"]');
+    var err = document.getElementById("err-" + key);
+    var controls = wrap ? wrap.querySelectorAll("input, select") : [];
+    return { wrap: wrap, err: err, controls: controls };
+  }
+
+  function setError(key, text) {
+    var p = fieldParts(key);
+    if (!p.wrap) return;
+    p.err.textContent = text || "";
+    if (text) p.wrap.setAttribute("data-invalid", "");
+    else p.wrap.removeAttribute("data-invalid");
+    Array.prototype.forEach.call(p.controls, function (c) {
+      if (text) c.setAttribute("aria-invalid", "true");
+      else c.removeAttribute("aria-invalid");
+    });
+  }
+
+  function isEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+
+  function readValues() {
+    return {
+      name: form.elements.name.value.trim(),
+      email: form.elements.email.value.trim(),
+      profession: radioValue("profession"),
+      professionOther: otherInput.value.trim(),
+      registerCountry: form.elements.registerCountry.value,
+      registerNumber: form.elements.registerNumber.value.trim(),
+      creditChoice: radioValue("creditChoice"),
+      noConflicts: form.elements.noConflicts.checked,
+      heardFrom: radioValue("heardFrom")
+    };
+  }
+
+  // Returns [ {key, msg} ] in page order.
+  function check(v) {
+    var problems = [];
+    if (!v.name) problems.push({ key: "name", msg: MSG.name });
+    if (!v.email) problems.push({ key: "email", msg: MSG.emailMissing });
+    else if (!isEmail(v.email)) problems.push({ key: "email", msg: MSG.emailInvalid });
+    if (!v.profession) problems.push({ key: "profession", msg: MSG.profession });
+    else if (v.profession === "other" && !v.professionOther) problems.push({ key: "professionOther", msg: MSG.professionOther });
+    if (!v.registerCountry) problems.push({ key: "registerCountry", msg: MSG.registerCountry });
+    if (!v.registerNumber) problems.push({ key: "registerNumber", msg: MSG.registerNumber });
+    if (!v.creditChoice) problems.push({ key: "creditChoice", msg: MSG.creditChoice });
+    if (!v.noConflicts) problems.push({ key: "noConflicts", msg: MSG.noConflicts });
+    if (!v.heardFrom) problems.push({ key: "heardFrom", msg: MSG.heardFrom });
+    return problems;
+  }
+
+  var ALL_KEYS = ["name", "email", "profession", "professionOther", "registerCountry",
+    "registerNumber", "creditChoice", "noConflicts", "heardFrom"];
+
+  function focusTarget(key) {
+    var p = fieldParts(key);
+    if (!p.controls.length) return null;
+    // For a radio group, focus the chosen option or the first one.
+    var checked = p.wrap.querySelector("input:checked");
+    return checked || p.controls[0];
+  }
+
+  function say(text, state) {
+    status.textContent = text || "";
+    if (state) status.setAttribute("data-state", state);
+    else status.removeAttribute("data-state");
+  }
+
+  function setSending(on) {
+    sending = on;
+    submit.disabled = on;
+    submit.setAttribute("aria-disabled", on ? "true" : "false");
+    submit.textContent = on ? "Sending…" : submitLabel;
+  }
+
+  function showThanks() {
+    var done = document.createElement("div");
+    done.className = "hub-done";
+    done.setAttribute("role", "status");
+    var h = document.createElement("h2");
+    h.id = "hub-done-title";
+    h.tabIndex = -1;
+    h.textContent = "Thank you.";
+    var p = document.createElement("p");
+    p.textContent = "Check your email for a sign-in link. The review board isn't open yet; we'll email you when it is.";
+    done.appendChild(h);
+    done.appendChild(p);
+    form.parentNode.replaceChild(done, form);
+    var intro = document.getElementById("hub-intro");
+    if (intro) intro.hidden = true;
+    h.focus();
+  }
+
+  // Clear a field's message as soon as it is fixed, so stale errors never linger.
+  form.addEventListener("input", function (e) { clearFor(e.target); });
+  form.addEventListener("change", function (e) { clearFor(e.target); });
+  function clearFor(target) {
+    var wrap = target && target.closest ? target.closest("[data-field]") : null;
+    if (!wrap || !wrap.hasAttribute("data-invalid")) return;
+    var key = wrap.getAttribute("data-field");
+    var v = readValues();
+    var still = check(v).some(function (p) { return p.key === key; });
+    if (!still) setError(key, "");
+    if (key === "profession" && v.profession !== "other") setError("professionOther", "");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sending) return;
+
+    // Safety catch: with no consent wording, nothing is ever sent.
+    var consentVersion = consent ? (consent.getAttribute("data-consent-version") || "").trim() : "";
+    if (!consentVersion || consentVersion === "draft") {
+      say(MSG.draft, "draft");
+      return;
+    }
+
+    say("", null);
+    var v = readValues();
+    var problems = check(v);
+    ALL_KEYS.forEach(function (k) { setError(k, ""); });
+
+    if (problems.length) {
+      problems.forEach(function (p) { setError(p.key, p.msg); });
+      summary.textContent = problems.length === 1
+        ? "One answer needs a look. It is marked below."
+        : problems.length + " answers need a look. They are marked below.";
+      var t = focusTarget(problems[0].key);
+      if (t) t.focus();
+      return;
+    }
+    summary.textContent = "";
+
+    var body = {
+      name: v.name,
+      email: v.email,
+      profession: v.profession,
+      professionOther: v.profession === "other" ? v.professionOther : "",
+      registerNumber: v.registerNumber,
+      registerCountry: v.registerCountry,
+      creditChoice: v.creditChoice,
+      noConflicts: true,
+      heardFrom: v.heardFrom,
+      consentVersion: consentVersion
+    };
+
+    setSending(true);
+    fetchWithTimeout(apiBaseOf(form) + "/clinicians/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      credentials: "omit",
+      body: JSON.stringify(body)
+    })
+      .then(function (r) {
+        if (r.status < 200 || r.status > 299) throw new Error("status " + r.status);
+        showThanks();
+      })
+      .catch(function () {
+        setSending(false);
+        say(MSG.failed, "err");
+      });
+  });
+})();
