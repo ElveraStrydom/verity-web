@@ -29,11 +29,13 @@
   }
 
   // --- Welcome page: "N of 250 answers reviewed so far" ---------------------
-  // Shown ONLY from a well-formed answer. Loading, any failure or a malformed answer
+  // Asked for ONLY when the page root says data-progress="on" (it is "off" until the route is
+  // live). Shown ONLY from a well-formed answer. Loading, any failure or a malformed answer
   // leave the line hidden: never a made-up or zero-by-default number.
   var progress = document.getElementById("hub-progress");
-  if (progress && typeof fetch === "function") {
-    fetchWithTimeout(apiBaseOf(progress) + "/clinicians/public/progress", {
+  var progressRoot = document.querySelector("[data-progress]");
+  if (progress && progressRoot && progressRoot.getAttribute("data-progress") === "on" && typeof fetch === "function") {
+    fetchWithTimeout(apiBaseOf(progressRoot) + "/clinicians/public/progress", {
       method: "GET",
       headers: { Accept: "application/json" },
       credentials: "omit"
@@ -68,14 +70,14 @@
 
   var MSG = {
     name: "Add your full name so we know who is reviewing.",
-    emailMissing: "Add your email so we can send your sign-in link.",
+    emailMissing: "Add your email so we can contact you.",
     emailInvalid: "Check your email address. It should look like name@example.com.",
     profession: "Choose your profession.",
     professionOther: "Add your profession so we know what you do.",
     registerCountry: "Choose the country where you are registered.",
     registerNumber: "Add your registration number so we can check it.",
     creditChoice: "Choose how you would like to be credited.",
-    noConflicts: "Tick this box to confirm it is true for you.",
+    noConflicts: "You can take part only if this is true for you.",
     heardFrom: "Choose how you heard about this.",
     draft: "Sign-up isn't open yet.",
     failed: "We couldn't send this just now. Nothing you typed is lost. Please try again in a moment."
@@ -89,6 +91,7 @@
   function syncOther() {
     var isOther = radioValue("profession") === "other";
     otherWrap.hidden = !isOther;
+    if (!isOther) setError("professionOther", "");
   }
   Array.prototype.forEach.call(form.querySelectorAll('input[name="profession"]'), function (r) {
     r.addEventListener("change", syncOther);
@@ -160,6 +163,44 @@
     return checked || p.controls[0];
   }
 
+  // Focus goes to the summary (not the first field): a keyboard or screen-reader user hears how
+  // many answers need a look, and each item is a link that jumps to its field. The scroll is
+  // done by hand with behavior "auto", because the site's smooth scrolling fights focus().
+  function jumpTo(el) {
+    el.scrollIntoView({ block: "center", behavior: "auto" });
+    el.focus({ preventScroll: true });
+  }
+
+  function showSummary(problems) {
+    summary.textContent = "";
+    var title = document.createElement("p");
+    title.className = "hub-summary-title";
+    title.textContent = problems.length === 1
+      ? "One answer needs a look:"
+      : problems.length + " answers need a look:";
+    var list = document.createElement("ul");
+    problems.forEach(function (p) {
+      var target = focusTarget(p.key);
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + (target && target.id ? target.id : "hub-signup");
+      a.textContent = p.msg;
+      a.addEventListener("click", function (e) {
+        var t = focusTarget(p.key);
+        if (!t) return;
+        e.preventDefault();
+        jumpTo(t);
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    summary.appendChild(title);
+    summary.appendChild(list);
+    summary.hidden = false;
+    summary.scrollIntoView({ block: "start", behavior: "auto" });
+    summary.focus({ preventScroll: true });
+  }
+
   function say(text, state) {
     status.textContent = text || "";
     if (state) status.setAttribute("data-state", state);
@@ -174,15 +215,15 @@
   }
 
   function showThanks() {
+    // No live role here: focus moves to the heading, and that alone is announced (once).
     var done = document.createElement("div");
     done.className = "hub-done";
-    done.setAttribute("role", "status");
     var h = document.createElement("h2");
     h.id = "hub-done-title";
     h.tabIndex = -1;
     h.textContent = "Thank you.";
     var p = document.createElement("p");
-    p.textContent = "Check your email for a sign-in link. The review board isn't open yet; we'll email you when it is.";
+    p.textContent = "We have your details.";
     done.appendChild(h);
     done.appendChild(p);
     form.parentNode.replaceChild(done, form);
@@ -222,14 +263,11 @@
 
     if (problems.length) {
       problems.forEach(function (p) { setError(p.key, p.msg); });
-      summary.textContent = problems.length === 1
-        ? "One answer needs a look. It is marked below."
-        : problems.length + " answers need a look. They are marked below.";
-      var t = focusTarget(problems[0].key);
-      if (t) t.focus();
+      showSummary(problems);
       return;
     }
     summary.textContent = "";
+    summary.hidden = true;
 
     var body = {
       name: v.name,

@@ -44,7 +44,7 @@
         </div>
 
         <form class="hub-form" id="hub-signup" method="post" novalidate data-api-base="https://api.veritywomen.com">
-          <div class="hub-summary" id="hub-summary" role="alert" aria-live="assertive"></div>
+          <div class="hub-summary" id="hub-summary" tabindex="-1" hidden></div>
 
           <div class="hub-field" data-field="name">
             <label class="hub-label" for="name">Full name</label>
@@ -54,21 +54,21 @@
 
           <div class="hub-field" data-field="email">
             <label class="hub-label" for="email">Email</label>
-            <span class="hub-help" id="help-email">We'll send your sign-in link here.</span>
+            <span class="hub-help" id="help-email">We'll use this to contact you about reviewing.</span>
             <input class="hub-input" id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="help-email err-email" />
             <span class="hub-error" id="err-email"></span>
           </div>
 
-            <fieldset class="hub-field" data-field="profession" aria-describedby="err-profession">
+            <fieldset class="hub-field" data-field="profession">
               <legend>Profession</legend>
               <div class="hub-options">
-                <label class="hub-option"><input type="radio" name="profession" value="doctor" /> <span>Doctor</span></label>
-                <label class="hub-option"><input type="radio" name="profession" value="nurse" /> <span>Nurse</span></label>
-                <label class="hub-option"><input type="radio" name="profession" value="pharmacist" /> <span>Pharmacist</span></label>
-                <label class="hub-option"><input type="radio" name="profession" value="dietitian" /> <span>Dietitian</span></label>
-                <label class="hub-option"><input type="radio" name="profession" value="physiotherapist" /> <span>Physiotherapist</span></label>
-                <label class="hub-option"><input type="radio" name="profession" value="psychologist" /> <span>Psychologist</span></label>
-                <label class="hub-option"><input type="radio" name="profession" value="other" /> <span>Other</span></label>
+                <label class="hub-option"><input type="radio" id="opt-profession-doctor" name="profession" value="doctor" aria-describedby="err-profession" /> <span>Doctor</span></label>
+                <label class="hub-option"><input type="radio" id="opt-profession-nurse" name="profession" value="nurse" aria-describedby="err-profession" /> <span>Nurse</span></label>
+                <label class="hub-option"><input type="radio" id="opt-profession-pharmacist" name="profession" value="pharmacist" aria-describedby="err-profession" /> <span>Pharmacist</span></label>
+                <label class="hub-option"><input type="radio" id="opt-profession-dietitian" name="profession" value="dietitian" aria-describedby="err-profession" /> <span>Dietitian</span></label>
+                <label class="hub-option"><input type="radio" id="opt-profession-physiotherapist" name="profession" value="physiotherapist" aria-describedby="err-profession" /> <span>Physiotherapist</span></label>
+                <label class="hub-option"><input type="radio" id="opt-profession-psychologist" name="profession" value="psychologist" aria-describedby="err-profession" /> <span>Psychologist</span></label>
+                <label class="hub-option"><input type="radio" id="opt-profession-other" name="profession" value="other" aria-describedby="err-profession" /> <span>Other</span></label>
               </div>
               <span class="hub-error" id="err-profession"></span>
             </fieldset>
@@ -92,7 +92,6 @@
                 <option value="AD">Andorra</option>
                 <option value="AO">Angola</option>
                 <option value="AI">Anguilla</option>
-                <option value="AQ">Antarctica</option>
                 <option value="AG">Antigua &amp; Barbuda</option>
                 <option value="AR">Argentina</option>
                 <option value="AM">Armenia</option>
@@ -113,9 +112,7 @@
                 <option value="BO">Bolivia</option>
                 <option value="BA">Bosnia &amp; Herzegovina</option>
                 <option value="BW">Botswana</option>
-                <option value="BV">Bouvet Island</option>
                 <option value="BR">Brazil</option>
-                <option value="IO">British Indian Ocean Territory</option>
                 <option value="VG">British Virgin Islands</option>
                 <option value="BN">Brunei</option>
                 <option value="BG">Bulgaria</option>
@@ -164,7 +161,6 @@
                 <option value="FR">France</option>
                 <option value="GF">French Guiana</option>
                 <option value="PF">French Polynesia</option>
-                <option value="TF">French Southern Territories</option>
                 <option value="GA">Gabon</option>
                 <option value="GM">Gambia</option>
                 <option value="GE">Georgia</option>
@@ -182,7 +178,6 @@
                 <option value="GW">Guinea-Bissau</option>
                 <option value="GY">Guyana</option>
                 <option value="HT">Haiti</option>
-                <option value="HM">Heard &amp; McDonald Islands</option>
                 <option value="HN">Honduras</option>
                 <option value="HK">Hong Kong SAR China</option>
                 <option value="HU">Hungary</option>
@@ -283,7 +278,6 @@
                 <option value="SB">Solomon Islands</option>
                 <option value="SO">Somalia</option>
                 <option value="ZA">South Africa</option>
-                <option value="GS">South Georgia &amp; South Sandwich Islands</option>
                 <option value="KR">South Korea</option>
                 <option value="SS">South Sudan</option>
                 <option value="ES">Spain</option>
@@ -315,7 +309,6 @@
                 <option value="TM">Turkmenistan</option>
                 <option value="TC">Turks &amp; Caicos Islands</option>
                 <option value="TV">Tuvalu</option>
-                <option value="UM">U.S. Outlying Islands</option>
                 <option value="VI">U.S. Virgin Islands</option>
                 <option value="UG">Uganda</option>
                 <option value="UA">Ukraine</option>
@@ -345,12 +338,12 @@
             <span class="hub-error" id="err-registerNumber"></span>
           </div>
 
-            <fieldset class="hub-field" data-field="creditChoice" aria-describedby="err-creditChoice">
+            <fieldset class="hub-field" data-field="creditChoice">
               <legend>How would you like to be credited?</legend>
               <div class="hub-options">
-                <label class="hub-option"><input type="radio" name="creditChoice" value="app_and_website" /> <span>Named in the app and on the website</span></label>
-                <label class="hub-option"><input type="radio" name="creditChoice" value="website_only" /> <span>Named on the website only</span></label>
-                <label class="hub-option"><input type="radio" name="creditChoice" value="unnamed" /> <span>Not named</span></label>
+                <label class="hub-option"><input type="radio" id="opt-creditChoice-app_and_website" name="creditChoice" value="app_and_website" aria-describedby="err-creditChoice" /> <span>Named in the app and on the website</span></label>
+                <label class="hub-option"><input type="radio" id="opt-creditChoice-website_only" name="creditChoice" value="website_only" aria-describedby="err-creditChoice" /> <span>Named on the website only</span></label>
+                <label class="hub-option"><input type="radio" id="opt-creditChoice-unnamed" name="creditChoice" value="unnamed" aria-describedby="err-creditChoice" /> <span>Not named</span></label>
               </div>
               <span class="hub-error" id="err-creditChoice"></span>
             </fieldset>
@@ -361,15 +354,15 @@
             <span class="hub-error" id="err-noConflicts"></span>
           </div>
 
-            <fieldset class="hub-field" data-field="heardFrom" aria-describedby="err-heardFrom">
+            <fieldset class="hub-field" data-field="heardFrom">
               <legend>How did you hear about this?</legend>
               <div class="hub-options">
-                <label class="hub-option"><input type="radio" name="heardFrom" value="linkedin" /> <span>LinkedIn</span></label>
-                <label class="hub-option"><input type="radio" name="heardFrom" value="patient_or_woman_i_know" /> <span>My patient or a woman I know</span></label>
-                <label class="hub-option"><input type="radio" name="heardFrom" value="verity_email" /> <span>An email from Verity</span></label>
-                <label class="hub-option"><input type="radio" name="heardFrom" value="instagram" /> <span>Instagram</span></label>
-                <label class="hub-option"><input type="radio" name="heardFrom" value="facebook" /> <span>Facebook</span></label>
-                <label class="hub-option"><input type="radio" name="heardFrom" value="other" /> <span>Other</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-linkedin" name="heardFrom" value="linkedin" aria-describedby="err-heardFrom" /> <span>LinkedIn</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-patient_or_woman_i_know" name="heardFrom" value="patient_or_woman_i_know" aria-describedby="err-heardFrom" /> <span>My patient or a woman I know</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-verity_email" name="heardFrom" value="verity_email" aria-describedby="err-heardFrom" /> <span>An email from Verity</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-instagram" name="heardFrom" value="instagram" aria-describedby="err-heardFrom" /> <span>Instagram</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-facebook" name="heardFrom" value="facebook" aria-describedby="err-heardFrom" /> <span>Facebook</span></label>
+                <label class="hub-option"><input type="radio" id="opt-heardFrom-other" name="heardFrom" value="other" aria-describedby="err-heardFrom" /> <span>Other</span></label>
               </div>
               <span class="hub-error" id="err-heardFrom"></span>
             </fieldset>

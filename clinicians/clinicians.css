@@ -124,7 +124,13 @@
   border: 2px solid var(--hub-error); border-radius: var(--r-md); padding: var(--s-md);
   margin: 0 0 var(--s-lg); color: var(--text-primary); background: var(--surface-high);
 }
-.hub-summary:empty { display: none; }
+.hub-summary:empty, .hub-summary[hidden] { display: none; }
+.hub-summary { scroll-margin-top: 96px; }
+.hub-summary:focus-visible, .hub-summary:focus { outline: 3px solid var(--hub-focus); outline-offset: 2px; }
+.hub-summary-title { font-weight: 500; margin: 0 0 var(--s-xs) !important; }
+.hub-summary ul { margin: 0; padding-left: 1.2em; }
+.hub-summary li { margin: 0; }
+.hub-summary a { display: block; padding: 12px 0; min-height: 48px; line-height: 1.5; color: var(--hub-link); text-decoration: underline; }
 
 .hub-consent {
   border: 2px dashed var(--hub-draft); border-radius: var(--r-md);
