@@ -384,7 +384,11 @@
             <p>We keep your name, email, profession, registration number and country to check your registration and run your reviews. Your registration number is never shown to anyone outside Verity. Read how we look after it in our <a href="/privacy/">Privacy Policy</a>.</p>
           </div>
 
-          <button class="btn btn-primary hub-submit" id="hub-submit" type="submit">Sign up</button>
+          <!-- disabled until clinicians.js loads: with scripts off, neither the button nor Enter in a
+               field can post her details anywhere. method="post" stays so that, if anything ever did
+               submit, her details would not be put into the page address. -->
+          <noscript><p class="hub-closed hub-noscript">This form needs JavaScript switched on in your browser.</p></noscript>
+          <button class="btn btn-primary hub-submit" id="hub-submit" type="submit" disabled>Sign up</button>
           <div class="hub-status" id="hub-status" role="status" aria-live="polite"></div>
         </form>
 

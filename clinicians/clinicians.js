@@ -66,6 +66,8 @@
   var otherWrap = document.getElementById("profession-other-wrap");
   var otherInput = document.getElementById("profession-other");
   var submitLabel = submit.textContent;
+  // The button ships disabled so nothing can post with scripts off; this script is what enables it.
+  submit.disabled = false;
   var sending = false;
 
   function consentVersion() {

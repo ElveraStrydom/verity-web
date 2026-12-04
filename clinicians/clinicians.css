@@ -143,6 +143,7 @@
 }
 .hub-body .hub-closed { color: var(--text-primary); }
 .hub-closed[hidden] { display: none; }
+.hub-noscript { margin: 0 0 var(--s-md); }
 
 /* Helper paragraphs under a choice: same size as the page's other helper text (1rem). */
 .hub-body .hub-help p { font-size: 1rem; color: var(--text-second); margin: 0 0 var(--s-xs); }
@@ -177,3 +178,5 @@
 .hub-consent p:last-child { margin-bottom: 0; }
 /* Keep a focused field clear of the sticky site header when focus jumps to a problem. */
 .hub-form input, .hub-form select, .hub-done h2 { scroll-margin-top: 96px; }
+/* Disabled only because scripts are off (no aria-disabled yet): not a "busy" cursor. */
+.hub-submit[disabled]:not([aria-disabled]) { cursor: not-allowed; }
